@@ -1,7 +1,7 @@
 {
   "name": "Carnet de vol",
   "short_name": "Carnet de vol",
-  "description": "Suivi du vol Paris – Sharm el-Sheikh et vingt activités hors ligne.",
+  "description": "Suivi des vols Paris – Sharm el-Sheikh, aller et retour, et vingt activités hors ligne.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
