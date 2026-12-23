@@ -113,6 +113,24 @@ button:disabled{opacity:.4;cursor:default}
 #g-anglais .fcard b{font-size:clamp(22px,6.4vw,32px)}
 #g-anglais .bub{font-family:inherit;font-size:18px;line-height:1.35}
 .enh{font-size:17px;margin:20px 0 8px}
+.chat{display:grid;gap:8px;margin-top:10px}
+.cl,.cr{max-width:86%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.35}
+.cl{justify-self:start;background:var(--surface);border:1px solid var(--line);border-bottom-left-radius:4px;display:grid;gap:3px}
+.cl small{font-size:13.5px;color:var(--mut)}
+.cl.now{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.cr{justify-self:end;background:var(--lapis);color:#fff;border-bottom-right-radius:4px}
+.scl{display:grid;gap:8px;margin-top:10px}
+.scl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 16px;min-height:64px}
+.scl span{display:grid;gap:2px}.scl small{font-weight:400;color:var(--mut);font-size:13.5px}
+.scl i{font-style:normal;font-size:13px;color:var(--goldt);flex:none}
+.bld{display:flex;flex-wrap:wrap;gap:6px;min-height:52px;padding:8px;border:1.5px dashed var(--line2);border-radius:12px;align-items:center}
+.bwd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.bld button,.bwd button{min-height:42px;padding:0 12px;font-size:16px;border-radius:10px}
+.bld button{background:var(--lapis);color:#fff;border-color:var(--lapis)}
+.bwd button:disabled{opacity:.25}
+.play{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:0 20px;border-radius:99px;background:var(--lapis);color:#fff;border-color:var(--lapis);margin-bottom:8px;font-weight:600}
+.play svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.play svg path:first-child{fill:currentColor}
+.tgl[aria-pressed=true]{background:var(--lapis);color:#fff;border-color:var(--lapis)}
 .alp{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
 .alp div{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .alp b{font-size:20px;color:var(--blue);min-width:16px}.alp span{font-size:13.5px;color:var(--mut)}
@@ -793,8 +811,8 @@ main{max-width:760px;margin:0 auto;padding:30px 18px 80px}
 </section>
 <section class="game" id="g-anglais" hidden>
  <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Anglais de survie</h2><p>De quoi te débrouiller à l'aéroport, à l'hôtel, au resto ou en taxi. Surtout comprendre ce qu'on te dit, et répondre simplement.</p></div>
- <details class="how"><summary><i>?</i>Comment ça marche</summary><div class="hb2"><ul><li>Apprendre : les phrases par situation. « Ce que tu dis » avec une prononciation écrite à la française, « Ce qu'on te dit » pour comprendre les gens.</li><li>Flashcards : un mélange des deux sens. Retourne la carte et dis si tu savais.</li><li>Comprendre : on te dit une phrase, tu trouves ce qu'elle veut dire.</li><li>Répondre : une vraie situation, tu choisis la bonne réplique.</li><li>Chiffres et heures : les prix et les horaires qu'on t'annonce, les pièges des nombres.</li></ul><p class="tip">Personne n'attend un anglais parfait. Un « Sorry, more slowly, please » avec le sourire règle la moitié des situations.</p></div></details>
- <div class="lxtabs" id="ent"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="flash" aria-pressed="false">Flashcards</button><button data-t="hear" aria-pressed="false">Comprendre</button><button data-t="rep" aria-pressed="false">Répondre</button><button data-t="num" aria-pressed="false">Chiffres et heures</button></div>
+ <details class="how"><summary><i>?</i>Comment ça marche</summary><div class="hb2"><ul><li>Apprendre : les phrases par situation. « Ce que tu dis » avec une prononciation écrite à la française, « Ce qu'on te dit » pour comprendre les gens.</li><li>Scènes : sept conversations complètes (enregistrement, hôtel, resto, taxi, souk, pharmacie, embarquement). On te parle, tu réponds, la scène avance.</li><li>Comprendre : on te dit une phrase, tu trouves ce qu'elle veut dire. Active « Écoute seule » pour t'entraîner à l'oreille, sans le texte.</li><li>Répondre : une vraie situation, tu choisis la bonne réplique.</li><li>Construire : remets les mots dans l'ordre, puis les dix débuts de phrase qui servent partout et les pièges des Français.</li><li>Flashcards : un mélange des deux sens. Retourne la carte et dis si tu savais.</li><li>Chiffres et heures : les prix et les horaires qu'on t'annonce, les pièges des nombres.</li></ul><p class="tip">Personne n'attend un anglais parfait. Un « Sorry, more slowly, please » avec le sourire règle la moitié des situations.</p></div></details>
+ <div class="lxtabs" id="ent"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="scn" aria-pressed="false">Scènes</button><button data-t="hear" aria-pressed="false">Comprendre</button><button data-t="rep" aria-pressed="false">Répondre</button><button data-t="bld" aria-pressed="false">Construire</button><button data-t="flash" aria-pressed="false">Flashcards</button><button data-t="num" aria-pressed="false">Chiffres et heures</button></div>
  <div id="enb"></div>
 </section>
 <section class="game" id="g-lectures" hidden>
@@ -1053,7 +1071,7 @@ IC.taquin='<rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20
 IC.motmystere='<rect x="3" y="11" width="6" height="10" rx="1.5"/><rect x="10.5" y="11" width="6" height="10" rx="1.5" class="a"/><rect x="18" y="11" width="6" height="10" rx="1.5"/><path d="M26 11v10"/>';
 const GROUPS=[
  ["Souffler","Quand l'avion bouge ou que l'esprit s'emballe.",[["respirer","Respirer","Respiration guidée, de 3 à 10 minutes"],["vraifaux","Vrai ou faux en avion","Trente-deux idées reçues"]]],
- [RET?"Pour la route":"Avant d'atterrir",RET?"Revoir ce que tu as vécu là-bas, ou ce que tu as manqué.":"Arriver avec quelques mots et un peu d'histoire en tête.",[["lexique","Parler égyptien","Mots, phrases et exercices"],["anglais","Anglais de survie","Aéroport, hôtel, resto, taxi"],["lectures","Lectures","92 chapitres illustrés"],["egypte","Quiz Égypte","Quarante questions"],["hiero","Hiéroglyphes","Ton prénom en cartouche"]]],
+ [RET?"Pour la route":"Avant d'atterrir",RET?"Revoir ce que tu as vécu là-bas, ou ce que tu as manqué.":"Arriver avec quelques mots et un peu d'histoire en tête.",[["lexique","Parler égyptien","Mots, phrases et exercices"],["anglais","Anglais de survie","Scènes, phrases, écoute"],["lectures","Lectures","92 chapitres illustrés"],["egypte","Quiz Égypte","Quarante questions"],["hiero","Hiéroglyphes","Ton prénom en cartouche"]]],
  RET?["Le retour","De l'aéroport de Sharm jusqu'à la sortie de Roissy.",[["retour","Rentrer à Paris","Aéroport, contrôles et douane"],["change","Convertisseur","Euros et livres égyptiennes"]]]:["Sur place","Les premières heures en Égypte, sans réseau ni calcul mental.",[["arrivee","Arriver à Sharm","Visa, contrôles et transfert"],["change","Convertisseur","Euros et livres égyptiennes"]]],
  ["Jouer","Des parties courtes ou longues, reprises là où tu les as laissées.",[["enigmes","Énigmes","Cinquante casse-têtes"],["picross","Logimage","Vingt dessins, jusqu'au 15 × 15"],["nil","Le Nil à irriguer","Canaux à faire pivoter"],["motsmeles","Mots mêlés","Quatre thèmes, grilles infinies"],["solitaire","Solitaire","Le Klondike classique"],["code","Code secret","Quatre pierres, dix essais"],["memory","Memory du Nil","8 ou 18 paires à retrouver"],["pendu","Le mot du pharaon","Le pendu, version pyramide"],["2048","2048","Jusqu'à la tuile noire et or"],["sudoku","Sudoku","Trois niveaux, grilles infinies"],["demineur","Démineur","Appui long pour un drapeau"],["dev","Quiz dev","Quarante pièges de code"],["quatre","Quatre alignés","Contre l'ordinateur, 3 niveaux"],["reversi","Reversi","Retourne les pions adverses"],["mancala","Mancala","Semer des graines, remplir son grenier"],["taquin","Taquin","Trois tailles de grille"],["motmystere","Mot mystère","Cinq lettres, six essais"]]]
 ];
@@ -1064,7 +1082,7 @@ function tiles(){
   pendu:()=>{const b=S.get('pbest',0);return b?'Meilleure série : '+b:''},
   picross:()=>{const n=Object.values(S.get('pxst',{})).filter(v=>v&&v.ok).length;return n?n+' sur 20 dessins':''},
   quatre:()=>{const n=S.get('p4w',0);return n?n+' victoire'+(n>1?'s':''):''},reversi:()=>{const n=S.get('rvw',0);return n?n+' victoire'+(n>1?'s':''):''},mancala:()=>{const n=S.get('mcw',0);return n?n+' victoire'+(n>1?'s':''):''},taquin:()=>{const b=S.get('tqbest',{})[3];return b?'Record 3 × 3 : '+b+' coup'+(b>1?'s':''):''},motmystere:()=>{const n=S.get('mtstreak',0);return n?'Série : '+n:''},
-  anglais:()=>{const n=Object.keys(S.get('enk',{})).length;return n?n+' phrases sues':''},
+  anglais:()=>{const n=Object.keys(S.get('enk',{})).length,c=Object.keys(S.get('ensc',{})).length;return [n?n+' phrases sues':'',c?c+' scène'+(c>1?'s':'')+' sur 7':''].filter(Boolean).join(' · ')},
   lectures:()=>{const n=Object.keys(S.get('lu',{})).length;return n?n+' sur 92 lus':''}};
  $('#tiles').innerHTML=GROUPS.map(([h,d,l])=>`<section class="grp"><div class="gt"><h3>${h}</h3><p>${d}</p></div><div class="tg">${l.map(([id,n,ds])=>{const m=B[id]?B[id]():'';return`<button class="tile${l.length===1?' wide':''}" data-g="${id}"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true">${IC[id]}</svg><span class="tw"><span class="tt">${n}</span><span class="td">${ds}</span></span>${m?`<span class="tm">${m}</span>`:''}</button>`}).join('')}</div></section>`).join('');
 }
@@ -2996,6 +3014,164 @@ const HEAR=[
   ["Have a nice trip!","Bon voyage !",""],
   ["How are you?","Comment ça va ?","Réponse simple : « Fine, thanks, and you? »."]]]
 ];
+const MORE_SAY={
+ "L'essentiel":[
+  ["Je cherche…","I'm looking for…","aïm lou-king for…",""],
+  ["Il y a… ? (Y a-t-il…)","Is there…?","iz zèr… ?","Is there a pharmacy near here? : y a-t-il une pharmacie près d'ici ?"],
+  ["Vous avez… ?","Do you have…?","dou you hav… ?",""],
+  ["J'ai besoin de…","I need…","aï niid…",""],
+  ["Comment on dit … en anglais ?","How do you say … in English?","haou dou you séi … inn in-glich ?","Tu peux montrer l'objet du doigt."],
+  ["Qu'est-ce que ça veut dire ?","What does it mean?","wot deuz it miin ?",""],
+  ["Une minute, s'il vous plaît","Just a minute, please","djeust eu mi-nit, pliiz",""],
+  ["Ça me va / C'est bon","That's fine","zats faïn",""],
+  ["Je ne sais pas","I don't know","aï dont no",""],
+  ["Ce n'est pas grave","It's OK","its o-ké",""]],
+ "Aéroport":[
+  ["J'ai une correspondance","I have a connecting flight","aï hav eu ko-nèk-ting flaït",""],
+  ["C'est quelle porte ?","Which gate is it?","witch guéit iz it ?",""],
+  ["Où sont les bagages ?","Where is the baggage claim?","wèr iz ze ba-guidj kléim ?","Suis les panneaux « Baggage claim »."],
+  ["Je peux garder ça ?","Can I keep this?","kènn aï kiip ziss ?","Utile au contrôle de sécurité."],
+  ["Où est le comptoir easyJet ?","Where is the easyJet desk?","wèr iz zi ii-zi-djèt dèsk ?",""],
+  ["Quel est le poids autorisé ?","What is the weight limit?","wot iz ze wéit li-mit ?",""]],
+ "Avion":[
+  ["Je peux mettre mon sac ici ?","Can I put my bag here?","kènn aï pout maï bag hir ?",""],
+  ["Excusez-moi, je crois que c'est ma place","Excuse me, I think this is my seat","eks-kiouz mi, aï sink ziss iz maï siit","Le « I think » adoucit tout."],
+  ["On atterrit à quelle heure ?","What time do we land?","wot taïm dou wi lènd ?",""],
+  ["Je n'aime pas trop l'avion","I'm a nervous flyer","aïm eu neur-veuss flaï-eur","L'équipage a l'habitude : ils passeront te voir de temps en temps."],
+  ["Je peux avoir un sachet ?","Can I have a sick bag?","kènn aï hav eu sik bag ?","Le sachet en papier, en cas de mal de l'air."]],
+ "Hôtel":[
+  ["C'est compris dans le tout compris ?","Is this included in the all-inclusive?","iz ziss inn-klou-did inn zi ol inn-klou-siv ?","LA phrase des bars de l'hôtel."],
+  ["Je peux changer de chambre ?","Can I change rooms?","kènn aï tchéindj roumz ?",""],
+  ["La douche est froide","The shower is cold","ze chaou-eur iz kold",""],
+  ["Il y a beaucoup de bruit","It's very noisy","its vè-ri noï-zi",""],
+  ["On peut laisser nos bagages ici ?","Can we leave our bags here?","kènn wi liiv aou-eur bagz hir ?","Pratique le jour du départ, avant le transfert."],
+  ["La navette pour l'aéroport part à quelle heure ?","What time is the airport shuttle?","wot taïm iz zi èr-port cheu-teul ?",""],
+  ["Vous pouvez faire la chambre ?","Can you clean the room, please?","kènn you kliin ze roum, pliiz ?",""],
+  ["Où est la piscine ?","Where is the pool?","wèr iz ze poul ?",""]],
+ "Restaurant et bar":[
+  ["Qu'est-ce que vous me conseillez ?","What do you recommend?","wot dou you rè-ko-mènd ?",""],
+  ["C'est épicé ?","Is it spicy?","iz it spaï-si ?",""],
+  ["Pas trop épicé, s'il vous plaît","Not too spicy, please","not tou spaï-si, pliiz",""],
+  ["Une bière / un verre de vin rouge","A beer / a glass of red wine","eu bir / eu glass ov rèd waïn",""],
+  ["Encore un, s'il vous plaît","Another one, please","eu-neu-zeur ouann, pliiz",""],
+  ["Je n'ai pas commandé ça","I didn't order this","aï di-dennt or-deur ziss",""],
+  ["On peut s'asseoir dehors ?","Can we sit outside?","kènn wi sit aout-saïd ?",""]],
+ "Taxi et directions":[
+  ["Vous pouvez mettre le compteur ?","Can you turn on the meter?","kènn you teurn onn ze mii-teur ?",""],
+  ["Vous pouvez m'attendre ?","Can you wait for me?","kènn you wéit for mi ?",""],
+  ["Moins vite, s'il vous plaît","Slow down, please","slo daoun, pliiz",""],
+  ["Où est l'arrêt de bus ?","Where is the bus stop?","wèr iz ze beuss stop ?",""],
+  ["C'est à droite ou à gauche ?","Is it on the right or on the left?","iz it onn ze raït or onn ze lèft ?",""],
+  ["Vous avez de la monnaie ?","Do you have change?","dou you hav tchéindj ?","Change = la monnaie."]],
+ "Shopping":[
+  ["Je peux payer en euros ?","Can I pay in euros?","kènn aï péi inn you-roz ?",""],
+  ["C'est fait main ?","Is it handmade?","iz it hènd-méid ?",""],
+  ["Vous avez d'autres couleurs ?","Do you have other colours?","dou you hav eu-zeur keu-leurz ?",""],
+  ["Peut-être plus tard","Maybe later","méi-bi léi-teur","La façon polie de quitter une boutique du souk."],
+  ["Non merci, vraiment","No, thank you, really","no, sènk you, ri-li",""]],
+ "Excursions et plage":[
+  ["C'est combien, l'excursion ?","How much is the trip?","haou meutch iz ze trip ?",""],
+  ["C'est compris ?","Is it included?","iz it inn-klou-did ?",""],
+  ["Qu'est-ce qu'il faut apporter ?","What do I need to bring?","wot dou aï niid tou bring ?",""],
+  ["On rentre à quelle heure ?","What time do we come back?","wot taïm dou wi keum bak ?",""],
+  ["J'ai le mal de mer","I feel seasick","aï fiil sii-sik",""]],
+ "Problèmes et santé":[
+  ["J'ai mal à la tête / au ventre","I have a headache / a stomach ache","aï hav eu hè-déik / eu steu-meuk éik",""],
+  ["J'ai de la fièvre","I have a fever","aï hav eu fii-veur",""],
+  ["J'ai un coup de soleil","I have sunburn","aï hav seunn-beurn",""],
+  ["On m'a volé mon sac","My bag was stolen","maï bag woz sto-leun",""],
+  ["Appelez une ambulance","Call an ambulance","kol eun èm-biou-lènss",""],
+  ["C'est une urgence","It's an emergency","its eun i-meur-djènn-si",""]],
+ "Faire la conversation":[
+  ["Je m'appelle Edward","My name is Edward","maï néim iz èd-weurd",""],
+  ["Je suis développeur web","I'm a web developer","aïm eu wèb di-vè-lo-peur",""],
+  ["C'est magnifique ici","It's beautiful here","its biou-ti-foul hir",""],
+  ["Il fait chaud !","It's hot!","its hot !",""],
+  ["Merci pour tout","Thanks for everything","sènks for è-vri-sing","À dire au personnel le dernier jour."],
+  ["Peut-être, on verra","Maybe, we'll see","méi-bi, wil sii",""]],
+ "Petits mots":[
+  ["De rien","You're welcome","yor wèl-keum",""],
+  ["Pas de souci","No worries","no weu-riz",""],
+  ["Bien sûr","Of course / Sure","ov korss / chour",""],
+  ["Super !","Great!","gréit !",""],
+  ["Après vous","After you","af-teur you","Pour laisser passer quelqu'un."],
+  ["À plus tard","See you later","sii you léi-teur",""],
+  ["Salut ! (au revoir)","Bye!","baï !",""],
+  ["Tant pis / Laisse tomber","Never mind","nè-veur maïnd",""]]
+};
+const MORE_HEAR={
+ "Aéroport":[
+  ["Please put your bag on the scale","Posez votre bagage sur la balance",""],
+  ["Your bag is overweight","Votre bagage est trop lourd","Tu peux payer ou retirer des affaires."],
+  ["Boarding starts at five","L'embarquement commence à 17 h",""],
+  ["Please have your passport ready","Préparez votre passeport",""],
+  ["Step forward, please","Avancez, s'il vous plaît",""],
+  ["Is this your bag?","C'est votre sac ?",""],
+  ["Can you open your bag, please?","Vous pouvez ouvrir votre sac ?",""],
+  ["What's the purpose of your visit?","Quel est le motif de votre voyage ?","Réponse : « Holiday » (vacances)."]],
+ "Avion":[
+  ["Please switch your phone to flight mode","Mettez votre téléphone en mode avion",""],
+  ["We are experiencing some turbulence","Nous traversons des turbulences","Normal et sans danger : reste simplement attaché."],
+  ["Cabin crew, prepare for landing","Personnel de cabine, préparez l'atterrissage","Ça veut dire qu'il reste environ 15 minutes."],
+  ["Please put your bag under the seat","Mettez votre sac sous le siège",""],
+  ["Anything from the trolley?","Quelque chose du chariot ?",""]],
+ "Hôtel":[
+  ["The pool closes at six","La piscine ferme à 18 h",""],
+  ["That's not included","Ce n'est pas compris","Dans un tout compris : souvent les boissons importées ou certains cocktails."],
+  ["Please wear your wristband","Gardez votre bracelet, s'il vous plaît",""],
+  ["Housekeeping!","Le ménage !","Si tu ne veux pas : « Not now, thanks! »."],
+  ["Your transfer is at four p.m.","Votre transfert est à 16 h",""],
+  ["Can I have your room number?","Votre numéro de chambre ?",""]],
+ "Restaurant et bar":[
+  ["What can I get you?","Qu'est-ce que je vous sers ?",""],
+  ["Would you like to see the dessert menu?","Vous voulez voir la carte des desserts ?",""],
+  ["It's a buffet, help yourself","C'est un buffet, servez-vous",""],
+  ["Do you have a reservation?","Vous avez réservé ?",""],
+  ["Sorry, we're fully booked","Désolé, c'est complet",""]],
+ "Taxi et directions":[
+  ["Fasten your seat belt","Attachez votre ceinture",""],
+  ["Traffic is bad today","Il y a beaucoup de circulation aujourd'hui",""],
+  ["It's on the corner","C'est au coin de la rue",""],
+  ["Keep going until the roundabout","Continuez jusqu'au rond-point",""]],
+ "Shopping":[
+  ["What's your best price?","C'est quoi ton prix ?","Au souk, il te renvoie la balle : propose un prix bas."],
+  ["Can I help you?","Je peux vous aider ?","Réponse : « Just looking, thanks »."],
+  ["We don't take cards","On ne prend pas la carte",""],
+  ["Sign here, please","Signez ici, s'il vous plaît",""]],
+ "Excursions et plage":[
+  ["Stay with the group","Restez avec le groupe",""],
+  ["Don't forget your sunscreen","N'oubliez pas votre crème solaire",""],
+  ["We're leaving in ten minutes","On part dans dix minutes",""],
+  ["The sea is calm today","La mer est calme aujourd'hui",""]],
+ "Problèmes et santé":[
+  ["How long have you had this?","Depuis combien de temps vous avez ça ?",""],
+  ["Do you have travel insurance?","Vous avez une assurance voyage ?",""],
+  ["Take this after meals","Prenez ça après les repas",""]],
+ "Faire la conversation":[
+  ["What do you do?","Tu fais quoi dans la vie ?","Réponse : « I'm a web developer »."],
+  ["Do you like it here?","Ça te plaît ici ?",""],
+  ["Where are you staying?","Tu loges où ?","Réponse : « At the Tamra Beach »."]],
+ "Petits mots":[
+  ["Cheers!","Merci ! (ou Santé !)","Les Britanniques disent « cheers » pour merci."],
+  ["No worries","Pas de souci",""],
+  ["Sure","Bien sûr, d'accord",""],
+  ["Here you go","Voilà, tenez",""],
+  ["Hang on / Just a sec","Attendez une seconde",""],
+  ["Never mind","Laissez tomber, ce n'est pas grave",""],
+  ["My pleasure","Avec plaisir (de rien)","La réponse classique du personnel quand tu dis merci."],
+  ["Go ahead","Allez-y",""],
+  ["Sorry about that","Désolé pour ça",""],
+  ["Take care","Prenez soin de vous (au revoir)",""],
+  ["You're all set","C'est bon, tout est réglé",""],
+  ["Sorry, we're out of it","Désolé, il n'y en a plus",""],
+  ["Right this way","Par ici, suivez-moi",""],
+  ["Lovely!","Parfait ! Super !","Très britannique."],
+  ["How's it going?","Ça va ?","Pas besoin de détailler : « Good, thanks! »."],
+  ["Fancy a drink?","Ça te dit, un verre ?",""]]
+};
+for(const k in MORE_SAY){let c=EN.find(x=>x[0]===k);if(!c){c=[k,[]];EN.push(c)}c[1].push(...MORE_SAY[k])}
+for(const k in MORE_HEAR){let c=HEAR.find(x=>x[0]===k);if(!c){c=[k,[]];HEAR.push(c)}c[1].push(...MORE_HEAR[k])}
+
 const SAY=EN.flatMap(c=>c[1].map(w=>({fr:w[0],en:w[1],pr:w[2],n:w[3],c:c[0]})));
 const HR=HEAR.flatMap(c=>c[1].map(w=>({en:w[0],fr:w[1],n:w[2],c:c[0]})));
 // situations : [contexte, ce qu'on te dit (ou null), bonne réponse, mauvaises réponses, explication]
@@ -3021,6 +3197,133 @@ const DLG=[
  ["À la sortie de l'avion, ton bagage n'est pas là.",null,"My bag didn't arrive.",["My bag is too expensive.","I'd like a bag, please.","Bag, aisle please."],"Va au comptoir « Baggage services »."],
  ["La réceptionniste prend de tes nouvelles.","Is everything OK with your room?","The air conditioning doesn't work.",["The bill doesn't work.","Yes, chicken please.","It's a five-minute walk."],"Le problème le plus fréquent en été."]
 ];
+EN.splice(1,0,EN.splice(EN.findIndex(x=>x[0]==="Petits mots"),1)[0]);
+DLG.push(
+ ["À l'enregistrement.","Your bag is a bit overweight.","How much do I have to pay?",["What time is breakfast?","I'm a nervous flyer.","Window, please."],"Overweight = trop lourd. Autre option : « Can I take something out? », je peux enlever quelque chose ?"],
+ ["À l'immigration.","What's the purpose of your visit?","Holiday.",["Twenty dollars.","Room two one four.","Pasta, please."],"Holiday = vacances. Tourism marche aussi."],
+ ["Au bar de l'hôtel, tu commandes un cocktail.","Sorry, that's not included.","Oh OK, what is included?",["Yes, I'll take two.","I'm lost.","Card, included."],"On te montrera ce qui est compris."],
+ ["On frappe à la porte de ta chambre.","Housekeeping!","Not now, thanks!",["Come in the bill!","Yes, chicken.","I don't feel well."],"Housekeeping = le ménage. Pour plus tard : « Later, please »."],
+ ["Au souk, le vendeur te renvoie la question.","What's your best price?","Twenty dollars, no more.",["I'm from France.","My pleasure.","Not yet."],"Propose bas, puis remonte un peu. Partir en souriant fait souvent baisser le prix."],
+ ["Un vendeur t'aborde dans une boutique.","Can I help you?","I'm just looking, thanks.",["Help me, please!","Call the police.","Yes, I'm lost."],"Poli et tranquille, ça suffit."],
+ ["Tu arrives au restaurant sans réserver.","Do you have a reservation?","No, a table for two, please.",["Yes, at the airport.","No, I'm allergic.","Yes, card please."],""],
+ ["Le barman arrive vers toi.","What can I get you?","A beer and a water, please.",["I can get it.","Get out, please.","At five o'clock."],"What can I get you? = qu'est-ce que je vous sers ?"],
+ ["Ton verre est vide, tu en veux un autre.",null,"Another one, please!",["Other one, please!","An other, thanks you!","One more time, please?"],"Another = un autre."],
+ ["Le guide annonce le départ du bateau.","We're leaving in ten minutes.","OK, I'll be back in five.",["OK, ten dollars.","OK, I'm seasick.","OK, room ten."],""],
+ ["À la porte d'embarquement.","Please have your passport ready.","Sure, here it is.",["Sure, I'm ready to order.","No, I'm fine.","Sure, aisle please."],""],
+ ["À la pharmacie.","How long have you had this?","Since yesterday.",["For two people.","Since 1997.","On the left."],"Since yesterday = depuis hier. Mais « depuis deux jours » se dit « for two days »."],
+ ["Tu cherches un distributeur de billets.",null,"Is there an ATM near here?",["Have you an ATM here?","Where is ATM near?","It is ATM here?"],"Is there… ? = y a-t-il… ? ATM = distributeur."],
+ ["Tu n'as pas compris un mot.",null,"Sorry, what does that mean?",["Sorry, what do you mean me?","Sorry, I'm mean.","Sorry, how much?"],""],
+ ["Le réceptionniste te tend ta clé.","You're all set. Here's your key.","Great, thank you!",["Set what?","I'll have this.","Not too spicy."],"You're all set = c'est bon, tout est réglé."],
+ ["Tu remercies le serveur.","My pleasure!","Have a nice evening!",["Yes, pleasure.","No, thanks.","Me too, please."],"My pleasure = avec plaisir. Rien à ajouter, ou une petite formule."],
+ ["Quelqu'un te bouscule dans le couloir.","Oh, sorry about that!","No worries!",["Never welcome!","Sorry, how much?","Yes, it is."],"No worries = pas de souci."]
+);
+// scènes : [titre, intro, [[on te dit EN, FR, bonne réponse, [mauvaises], explication]...]]
+const SCN=[
+ ["Enregistrement à l'aéroport","Comptoir easyJet, tu poses ton sac.",[
+  ["Hello! Where are you flying to today?","Bonjour ! Vous partez où aujourd'hui ?","Paris.",["Two bags.","Yes, please."],"Flying to = en avion vers."],
+  ["Can I see your passport, please?","Je peux voir votre passeport ?","Here you are.",["No, thanks.","I'm lost."],""],
+  ["Any bags to check in?","Des bagages à enregistrer ?","Yes, one bag.",["Yes, chicken.","No, card."],"Check in = enregistrer."],
+  ["Please put it on the belt.","Posez-le sur le tapis.","Like this?",["I'll take it.","Too expensive."],"Belt = le tapis (ou la ceinture)."],
+  ["Window or aisle?","Hublot ou couloir ?","Window, please.",["Cash, please.","Fine, thanks."],""],
+  ["Here's your boarding pass. Gate fourteen, boarding at five.","Voici votre carte d'embarquement. Porte 14, embarquement à 17 h.","Thank you very much!",["Fourteen dollars?","Good morning!"],"Repère les deux infos : le numéro de porte et l'heure."]]],
+ ["Arrivée à l'hôtel","Réception, tu poses tes valises.",[
+  ["Good evening, welcome! Checking in?","Bonsoir, bienvenue ! C'est pour une arrivée ?","Yes, I have a booking.",["Yes, the bill please.","No, I'm from France."],""],
+  ["What name is it under?","À quel nom ?","Noël.",["Room, please.","At seven."],"Si besoin, épelle : ènn, o, ii, èl."],
+  ["Passports, please.","Vos passeports, s'il vous plaît.","Here you go.",["Go ahead.","No worries."],"Here you go = voilà, tenez."],
+  ["This is your wristband. Drinks at the bar are included.","Voici votre bracelet. Les boissons au bar sont comprises.","Great! Is the pool open now?",["Great! Twenty dollars?","Great! Chicken or pasta?"],"Wristband = bracelet."],
+  ["The pool closes at six. Breakfast is from seven to ten.","La piscine ferme à 18 h. Le petit déjeuner, c'est de 7 h à 10 h.","Perfect, thank you.",["Six dollars, OK.","Ten rooms, please."],""],
+  ["You're in room two one four, on the second floor. Enjoy your stay!","Vous êtes chambre 214, au deuxième étage. Bon séjour !","Thank you!",["Enjoy your meal!","Excuse me, aisle."],"Enjoy your stay = bon séjour."]]],
+ ["Dîner au restaurant","Un restaurant de la vieille ville, à deux.",[
+  ["Hi! Table for two?","Bonsoir ! Une table pour deux ?","Yes, please. Can we sit outside?",["Yes, two dollars.","No, I'm lost."],""],
+  ["Sure. Can I get you something to drink?","Bien sûr. Je vous sers quelque chose à boire ?","A beer and a still water, please.",["A beer and a window, please.","A still and a beer water."],"Still water = eau plate."],
+  ["Are you ready to order?","Vous êtes prêts à commander ?","Not yet, one more minute, please.",["Yes, I'm ready to board.","Not now, housekeeping."],""],
+  ["Ready now?","Ça y est ?","Yes, I'll have the fish, please.",["Yes, I'll have the bill, please.","Yes, I'm fish."],"I'll have… = je vais prendre…"],
+  ["Anything else?","Autre chose ?","No, that's all, thanks.",["Yes, all the time.","No, it's all."],""],
+  ["How was everything?","Tout s'est bien passé ?","It was delicious, thank you.",["It was a window.","It was twenty."],""],
+  ["Here's the bill. Cash or card?","Voici l'addition. Espèces ou carte ?","Card, please.",["Chicken, please.","Bill, please."],""]]],
+ ["Taxi vers la vieille ville","Devant l'hôtel, un chauffeur t'interpelle.",[
+  ["Taxi? Where to?","Taxi ? Vous allez où ?","To the Old Market, please.",["Two, please.","I'm fine, thanks."],"Old Market = la vieille ville de Sharm."],
+  ["Twenty dollars.","Vingt dollars.","That's too expensive. Ten?",["Twenty is fine, thanks you.","Twelve o'clock."],"On négocie toujours avant de monter."],
+  ["Fifteen, my friend. Last price.","Quinze, mon ami. Dernier prix.","OK, fifteen.",["OK, fifty.","OK, fourteen."],"Attention, fifteen = 15 et fifty = 50."],
+  ["First time in Sharm?","C'est votre première fois à Sharm ?","Yes, it's my first time.",["Yes, it's one o'clock.","Yes, I'm the first."],""],
+  ["Here we are. It's just on the left.","On y est. C'est juste à gauche.","Thank you, here you go.",["Turn right, please.","Where to?"],"Here we are = nous y voilà."]]],
+ ["Négocier au souk","Une boutique de lampes et d'épices.",[
+  ["Hello my friend! Come in, just looking!","Bonjour mon ami ! Entre, juste pour regarder !","Just looking, thanks.",["Looking for my friend.","Come in, please."],""],
+  ["You like this? Handmade, very nice.","Ça te plaît ? Fait main, très beau.","How much is it?",["How old is it?","How are you?"],""],
+  ["For you, special price: fifty dollars.","Pour toi, prix spécial : cinquante dollars.","Too expensive. Twenty.",["Fifty, thank you.","Special, thank you."],"Commence vers un tiers ou la moitié du prix annoncé."],
+  ["Thirty-five, my friend.","Trente-cinq, mon ami.","Twenty-five, final price.",["Thirty-five, final price.","Five, my friend."],""],
+  ["OK, OK, twenty-five. Cash or card?","D'accord, d'accord, vingt-cinq. Espèces ou carte ?","Cash.",["Card is too expensive.","Twenty-five cash, please, card."],"Au souk, les espèces passent mieux."]]],
+ ["À la pharmacie","Un coup de soleil après la plage.",[
+  ["Hello, how can I help you?","Bonjour, je peux vous aider ?","I have a bad sunburn.",["I have a bad sunglasses.","I have a bad room."],"Sunburn = coup de soleil."],
+  ["Oh! How long have you had it?","Oh ! Depuis combien de temps ?","Since yesterday.",["For two people.","Since France."],""],
+  ["Are you allergic to anything?","Vous êtes allergique à quelque chose ?","No, nothing.",["No, everything.","Yes, the sun."],""],
+  ["Use this cream three times a day.","Mettez cette crème trois fois par jour.","Three times a day, OK.",["Three creams a day, OK.","Thirty times, OK."],""],
+  ["That's eight dollars.","Ça fait huit dollars.","Here you go. Thank you!",["Eighteen? Too expensive.","Eight o'clock?"],"Eight = 8, eighteen = 18, eighty = 80."]]],
+ ["Embarquement du retour","Porte d'embarquement, vol EJU4660 pour Paris.",[
+  ["Boarding pass and passport, please.","Carte d'embarquement et passeport, s'il vous plaît.","Here you are.",["Here you go to Paris.","No, I'm fine."],""],
+  ["Is this bag going in the cabin?","Ce sac va en cabine ?","Yes, it's my hand luggage.",["Yes, it's my cabin.","No, it's my seat."],"Hand luggage = bagage à main."],
+  ["Sorry, the flight is full. We need to put your bag in the hold, free of charge.","Désolé, le vol est complet. On doit mettre votre sac en soute, gratuitement.","OK, no problem.",["OK, how much?","OK, I'll hold it."],"Hold = soute. Free of charge = gratuit. Garde ton passeport, ton téléphone et tes objets de valeur avec toi."],
+  ["You'll get it back at the baggage claim in Paris.","Vous le récupérerez aux bagages à Paris.","OK, thank you.",["OK, I'll claim it now.","OK, it's in Paris now."],"Baggage claim = livraison des bagages."],
+  ["Have a nice flight!","Bon vol !","Thanks, you too!",["Thanks, flight!","Yes, a nice one."],""]]]
+];
+const PAT=[
+ ["Can I have…?","Je peux avoir… ?","La formule passe-partout pour demander une chose.",["Can I have the bill?","Can I have a towel?","Can I have some water?"]],
+ ["I'd like…","Je voudrais…","Un poil plus formel.",["I'd like a coffee.","I'd like to check in."]],
+ ["Where is…?","Où est… ?","",["Where is the pool?","Where is the bus stop?"]],
+ ["Is there…?","Y a-t-il… ?","Pour savoir si quelque chose existe.",["Is there a pharmacy near here?","Is there Wi-Fi?"]],
+ ["Do you have…?","Vous avez… ?","",["Do you have sunscreen?","Do you have a smaller size?"]],
+ ["How much…?","Combien… ?","",["How much is it?","How much to the airport?"]],
+ ["Can you…, please?","Vous pouvez…, s'il vous plaît ?","Pour demander un service.",["Can you help me, please?","Can you call a taxi, please?"]],
+ ["I need…","J'ai besoin de…","Direct, sans être impoli.",["I need a doctor.","I need help."]],
+ ["What time…?","À quelle heure… ?","",["What time is check-out?","What time does it close?"]],
+ ["It's too…","C'est trop…","",["It's too expensive.","It's too hot.","It's too far."]]
+];
+const TRAPS=[
+ ["I am agree","I agree","Pas de « am » : « I agree » = je suis d'accord."],
+ ["I have 29 years","I'm 29","L'âge se dit avec « to be »."],
+ ["Since two days","For two days","For + une durée, since + un point de départ (since Monday)."],
+ ["Actually","En fait","Et pas « actuellement » (qui se dit « currently »)."],
+ ["Eventually","Finalement","Et pas « éventuellement » (qui se dit « maybe »)."],
+ ["Sensible","Raisonnable","« Sensible » en français se dit « sensitive »."],
+ ["Library","Bibliothèque","La librairie, c'est « bookshop »."],
+ ["Chips / Crisps","Frites / Chips (en Angleterre)","Aux États-Unis, chips = chips et fries = frites."],
+ ["Please","S'il vous plaît","Les anglophones le disent beaucoup. Un ordre sans « please » sonne sec."],
+ ["Sorry?","Pardon ?","Avec le ton qui monte, c'est la façon polie de faire répéter. Évite « What? »."]
+];
+const BLD=()=>SAY.filter(w=>!/[…\/]/.test(w.en)&&w.en.split(" ").length>=3&&w.en.split(" ").length<=7);
+let bq=null,bpick=[];
+function genB(){const l=BLD(),w=l[Math.random()*l.length|0];const words=w.en.replace(/[?.!,]/g,"").split(" ");if(!/^(I|I'm|I'd|I'll|I've|Paris|Noël|Edward|Sharm)$/.test(words[0]))words[0]=words[0].toLowerCase();let sh;do{sh=shuf(words.map((t,i)=>({t,i})))}while(words.length>2&&sh.every((x,k)=>x.i===k));bq={w,words,sh};bpick=[]}
+function build(){
+ if(!bq)genB();const done=bpick.length===bq.words.length;
+ body.innerHTML=`<p class="mut" style="margin-top:12px">Remets les mots dans l'ordre. Série en cours : ${streak.bld||0}</p>
+ <div class="card"><p class="mut" style="margin:0 0 4px">${esc(bq.w.c)}</p><p class="q" style="margin:0 0 12px">${esc(bq.w.fr)}</p>
+ <div class="bld">${bpick.length?bpick.map((k,j)=>`<button data-bu="${j}">${esc(bq.sh[k].t)}</button>`).join(""):`<span class="mut">Touche les mots ci-dessous</span>`}</div>
+ <div class="bwd">${bq.sh.map((x,k)=>`<button data-bw="${k}" ${bpick.includes(k)?"disabled":""}>${esc(x.t)}</button>`).join("")}</div>
+ <p class="ex" id="bex" hidden></p>
+ <div class="bar">${done?`<button class="pri" data-bc="1">Vérifier</button>`:""}<button data-bs="1">Je sèche</button></div></div>
+ <h3 class="enh">Les phrases-outils</h3><p class="mut">Avec ces dix débuts de phrase, tu peux demander presque tout. Ajoute le mot qui te manque, même en français, et montre du doigt.</p>
+ <div class="lxl">${PAT.map(([e,f,n,x])=>`<div class="lw en"><span class="fr">${esc(f)}</span><b>${esc(e)}</b>${n?`<span class="nt">${esc(n)}</span>`:""}<span class="nt">${x.map(esc).join(" · ")}</span>${spkB(x[0])}</div>`).join("")}</div>
+ <h3 class="enh">Les pièges des Français</h3>
+ <div class="lxl">${TRAPS.map(([a,b,n])=>`<div class="lw"><span class="fr">${esc(a)}</span><b>${esc(b)}</b><span class="nt">${esc(n)}</span></div>`).join("")}</div>`}
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9' ]/g,"").trim();
+function bCheck(give){const got=bpick.map(k=>bq.sh[k].t).join(" "),ok=!give&&norm(got)===norm(bq.w.en);const ex=$("#bex");
+ streak.bld=ok?(streak.bld||0)+1:0;ex.hidden=false;ex.innerHTML=(ok?"Exact. ":give?"La phrase : ":"Pas tout à fait. La phrase : ")+`<b>${esc(bq.w.en)}</b> (${esc(bq.w.pr)})`;
+ if(ok)speak(bq.w.en);const bar=ex.nextElementSibling;bar.innerHTML=`<button class="pri" data-bn="1">Suivante</button>${spkB(bq.w.en)}`}
+let sc=null,ss=0,serr=0,sfr=false,swr=[];let sdone=S.get("ensc",{});
+function scenes(){
+ if(sc===null){body.innerHTML=`<p class="mut" style="margin-top:12px">Des conversations complètes, comme sur place. On te parle, tu choisis ta réponse. Les scènes réussies sont cochées.</p><div class="scl">${SCN.map((s,i)=>`<button data-sc="${i}"><span><b>${esc(s[0])}</b><small>${esc(s[1])}</small></span><i>${sdone[i]?"✓":s[2].length+" répliques"}</i></button>`).join("")}</div>`;return}
+ const S0=SCN[sc],steps=S0[2],end=ss>=steps.length;let log="";
+ for(let i=0;i<Math.min(ss,steps.length);i++){const st=steps[i];log+=`<div class="cl"><span>${esc(st[0])}</span><small>${esc(st[1])}</small></div><div class="cr">${esc(st[2])}</div>`}
+ let cur="";
+ if(!end){const st=steps[ss];const o=S0.o&&S0.o.s===ss?S0.o.v:(S0.o={s:ss,v:shuf([st[2],...st[3]])}).v;
+  cur=`<div class="cl now"><span>${esc(st[0])}</span>${sfr?`<small>${esc(st[1])}</small>`:""}</div>
+  <div class="bar" style="margin-top:4px">${spkB(st[0])}<button data-fr="1">${sfr?"Cacher la traduction":"Voir la traduction"}</button></div>
+  <div class="ch" style="margin-top:10px">${o.map(t=>`<button data-sa="${esc(t)}" ${swr.includes(t)?'class="ko" disabled':""}>${esc(t)}</button>`).join("")}</div>${swr.length&&st[4]?`<p class="ex">${esc(st[4])}</p>`:""}`}
+ else{cur=`<div class="card lxp" style="margin-top:14px"><h3>Scène terminée</h3><p>${serr?serr+" erreur"+(serr>1?"s":"")+" en route. Rejoue-la pour l'avoir du premier coup.":"Sans aucune erreur. Tu étais prêt."}</p><div class="bar"><button class="pri" data-sr="1">Rejouer</button><button data-sx="1">Autres scènes</button></div></div>`}
+ body.innerHTML=`<div class="bar" style="margin-top:12px"><button data-sx="1">Toutes les scènes</button></div><h3 class="enh" style="margin-top:12px">${esc(S0[0])}</h3><p class="mut">${esc(S0[1])}</p><div class="chat">${log}${cur}</div>`;
+ if(!end&&!swr.length&&!scenes.quiet)speak(steps[ss][0]);scenes.quiet=false}
+function scAnswer(t){const st=SCN[sc][2][ss];if(t===st[2]){ss++;swr=[];sfr=false;if(ss>=SCN[sc][2].length&&!serr){sdone[sc]=1;S.set("ensc",sdone)}scenes();const c=body.querySelector(".chat");c&&c.lastElementChild&&c.lastElementChild.scrollIntoView({block:"nearest",behavior:"smooth"})}else{swr.push(t);serr++;scenes.quiet=true;scenes()}}
+
 const NUMW=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"],TENS=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
 const wnum=n=>n<20?NUMW[n]:n<100?TENS[n/10|0]+(n%10?"-"+NUMW[n%10]:""):NUMW[n/100|0]+" hundred"+(n%100?" and "+wnum(n%100):"");
 const ALPHA=[["A","éi"],["B","bii"],["C","sii"],["D","dii"],["E","ii"],["F","èf"],["G","djii"],["H","éitch"],["I","aï"],["J","djéi"],["K","kéi"],["L","èl"],["M","èm"],["N","ènn"],["O","o"],["P","pii"],["Q","kiou"],["R","ar"],["S","èss"],["T","tii"],["U","you"],["V","vii"],["W","dabeul-you"],["X","èks"],["Y","waï"],["Z","zèd"]];
@@ -3055,16 +3358,28 @@ function flash(){
  const back=fc.k==="s"?`<span class="fr">${esc(fc.fr)}</span><b>${esc(fc.en)}</b><span class="nt">${esc(fc.pr)}</span>`:`<span class="fr">${esc(fc.en)}</span><b>${esc(fc.fr)}</b>${fc.n?`<span class="nt">${esc(fc.n)}</span>`:""}`;
  body.innerHTML=`<p class="mut" style="margin-top:12px">Touche la carte pour la retourner. Série sans erreur : ${fk} · phrases maîtrisées : ${Object.keys(known).length}</p><button class="fcard" id="fcd">${flip?back:front}</button><div class="bar">${flip?`<button class="pri" data-f="1">Je savais</button><button data-f="0">À revoir</button>${spkB(fc.en)}`:`<button class="pri" data-f="r">Retourner</button>`}</div>`}
 function drill(q,lab){const o=shuf(q.a.map((t,k)=>({t,c:!k})));dq={q,o};
- body.innerHTML=`<p class="mut" style="margin-top:12px">${lab}</p><div class="qz"><div class="card">${q.h||""}${q.sp?spkB(q.sp):""}<p class="q">${esc(q.q)}</p><div class="ch">${o.map((x,k)=>`<button data-d="${k}">${esc(x.t)}</button>`).join("")}</div><p class="ex" hidden></p></div></div>`}
-function genH(){const w=HR[Math.random()*HR.length|0];const same=HR.filter(x=>x.c===w.c&&x.fr!==w.fr),oth=HR.filter(x=>x.c!==w.c);const p=shuf(same).slice(0,2).concat(shuf(oth).slice(0,1));
- return{h:`<span class="bub">« ${esc(w.en)} »</span>`,sp:w.en,q:`${w.c} : on te dit ça. Ça veut dire…`,a:[w.fr,...p.map(x=>x.fr)],x:w.n||""}}
+ const tg=tab==="hear"&&voice?`<div class="bar" style="margin-top:12px"><button data-au="1" aria-pressed="${!!S.get("enau",false)}" class="tgl">${S.get("enau",false)?"Écoute seule : activée":"Écoute seule : désactivée"}</button></div>`:"";
+ body.innerHTML=`${tg}<p class="mut" style="margin-top:12px">${lab}</p><div class="qz"><div class="card">${q.h||""}${q.sp&&!q.au?spkB(q.sp):""}<p class="q">${esc(q.q)}</p><div class="ch">${o.map((x,k)=>`<button data-d="${k}">${esc(x.t)}</button>`).join("")}</div><p class="ex" hidden></p></div></div>`;if(q.au)setTimeout(()=>speak(q.sp),250)}
+function genH(){const w=HR[Math.random()*HR.length|0];const au=voice&&S.get("enau",false);const same=HR.filter(x=>x.c===w.c&&x.fr!==w.fr),oth=HR.filter(x=>x.c!==w.c);const p=shuf(same).slice(0,2).concat(shuf(oth).slice(0,1));
+ return{au,h:au?`<button class="play" data-s="${esc(w.en)}">${SPK}Réécouter</button>`:`<span class="bub">« ${esc(w.en)} »</span>`,sp:w.en,q:au?`${w.c} : écoute. Ça veut dire…`:`${w.c} : on te dit ça. Ça veut dire…`,a:[w.fr,...p.map(x=>x.fr)],x:w.n||""}}
 function genR(){if(!dl.length)dl=shuf(DLG.slice());const d=dl.pop();return{h:d[1]?`<span class="bub">« ${esc(d[1])} »</span>`:"",sp:d[1]||"",q:d[0]+" Que réponds-tu ?",a:[d[2],...d[3]],x:d[4]}}
 const GEN={hear:[genH,"Comprendre ce qu'on te dit"],rep:[genR,"Que répondre ? Situations réelles"],num:[genNum,"Nombres, heures et prix"]};
 function draw(){$$("#ent button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));S.set("entab",tab);
- if(tab==="learn")learn();else if(tab==="flash")flash();else{const[g,l]=GEN[tab];drill(g(),`${l} · série en cours : ${streak[tab]}`)}}
+ if(tab==="learn")learn();else if(tab==="flash")flash();else if(tab==="scn")scenes();else if(tab==="bld")build();else{const[g,l]=GEN[tab];drill(g(),`${l} · série en cours : ${streak[tab]}`)}}
 $("#ent").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;draw()});
 body.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.s!==undefined){speak(b.dataset.s);return}
+ if(b.dataset.au){S.set("enau",!S.get("enau",false));draw();return}
+ if(b.dataset.sc!==undefined){sc=+b.dataset.sc;ss=0;serr=0;swr=[];sfr=false;scenes();window.scrollTo({top:body.getBoundingClientRect().top+scrollY-80});return}
+ if(b.dataset.sa!==undefined){scAnswer(b.dataset.sa);return}
+ if(b.dataset.fr){sfr=!sfr;scenes.quiet=true;scenes();return}
+ if(b.dataset.sr){ss=0;serr=0;swr=[];sfr=false;scenes();return}
+ if(b.dataset.sx){sc=null;scenes();return}
+ if(b.dataset.bw!==undefined){bpick.push(+b.dataset.bw);build();return}
+ if(b.dataset.bu!==undefined){bpick.splice(+b.dataset.bu,1);build();return}
+ if(b.dataset.bc){bCheck(false);return}
+ if(b.dataset.bs){bCheck(true);return}
+ if(b.dataset.bn){genB();build();return}
  if(b.dataset.c!==undefined){cat=+b.dataset.c;mode="say";learn();return}
  if(b.dataset.m){mode=b.dataset.m;learn();return}
  if(b.id==="fcd"||b.dataset.f==="r"){flip=!flip;flash();return}
@@ -3072,7 +3387,7 @@ body.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
  if(b.dataset.n!==undefined){draw();return}
  if(b.dataset.d!==undefined){const ex=body.querySelector(".ex");if(!ex.hidden)return;const r=dq.o[+b.dataset.d];streak[tab]=r.c?streak[tab]+1:0;
   body.querySelectorAll("[data-d]").forEach((x,k)=>{if(dq.o[k].c)x.classList.add("ok");else if(x===b)x.classList.add("ko")});
-  ex.hidden=false;ex.textContent=(r.c?"Exact. ":"Raté. ")+(dq.q.x||"");const n=document.createElement("button");n.className="pri";n.dataset.n="1";n.textContent="Suivante";ex.after(n)}});
+  ex.hidden=false;ex.textContent=(r.c?"Exact. ":"Raté. ")+(dq.q.au?`On t'a dit « ${dq.q.sp} ». `:"")+(dq.q.x||"");const n=document.createElement("button");n.className="pri";n.dataset.n="1";n.textContent="Suivante";ex.after(n)}});
 INIT.anglais=()=>{if(!body.innerHTML)draw()};
 })();
 
