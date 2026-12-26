@@ -135,6 +135,46 @@ button:disabled{opacity:.4;cursor:default}
 .alp div{display:flex;align-items:baseline;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .alp b{font-size:20px;color:var(--blue);min-width:16px}.alp span{font-size:13.5px;color:var(--mut)}
 </style>
+<style>
+.rc p{font-size:18px;line-height:1.6;margin:0 0 14px;max-width:62ch}
+.rc{margin-top:8px}
+.rcc{display:grid;gap:8px;margin-top:6px}
+.rcc button{min-height:56px;text-align:left;padding:12px 16px;font-size:16.5px;justify-content:flex-start}
+.rcend.ok{border-color:var(--gold)}
+.rcfin{display:flex;flex-wrap:wrap;gap:6px}
+.rcfin span{padding:6px 12px;border-radius:99px;border:1px dashed var(--line2);color:var(--mut);font-size:14px}
+.rcfin span.got{border-style:solid;color:var(--ink)}.rcfin span.got.ok{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+label.sv{display:grid;gap:6px;margin:0 0 14px}
+label.sv span{font-size:15.5px;line-height:1.4}
+label.sv textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);resize:none;overflow:hidden}
+label.sv textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.bng{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:420px;margin:8px auto 0;background:color-mix(in srgb,var(--lagoon) 40%,transparent);padding:2px;border-radius:10px}
+.bng button{aspect-ratio:1;min-height:0;padding:0;border-radius:3px;border:0;background:color-mix(in srgb,var(--lagoon) 22%,var(--surface))}
+.bng.small{max-width:240px}
+.bng button.miss{background:var(--surface)}
+.bng button.miss::after{content:"";display:block;width:26%;height:26%;margin:auto;border-radius:50%;background:var(--mut)}
+.bng button.ship{background:#6B7A8A}
+.bng button.hit{background:#D9822B}
+.bng button.sk{background:#B3261E}
+.dice{display:flex;justify-content:center;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+.die{width:56px;height:56px;min-height:0;padding:7px;border-radius:12px;background:#FBF8F1;border:2px solid var(--line2);box-shadow:0 2px 0 var(--line2)}
+.die.blank{background:var(--surface);border-style:dashed;box-shadow:none}
+.die.held{border-color:var(--gold);background:#FFF1C9;transform:translateY(4px);box-shadow:none}
+.die .pips{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%}
+.die .pips i{place-self:center;width:9px;height:9px;border-radius:50%}
+.die .pips i.on{background:#1E2430}
+.die.spin{animation:dspin .35s ease-out}
+@keyframes dspin{0%{transform:rotate(-25deg) scale(.85)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.die.spin{animation:none}}
+.ysc{display:grid;gap:4px;margin-top:8px}
+.yr{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:6px 14px;text-align:left;border-radius:10px}
+.yr span{display:grid}.yr small{font-weight:400;color:var(--mut);font-size:12.5px}
+.yr b{font-size:18px;min-width:2.5ch;text-align:right}
+.yr.done{opacity:.75}.yr.done b{color:var(--ink)}
+.yr.pv b{color:var(--goldt)}.yr.pv0 b{color:var(--mut)}
+.yr.sub{background:transparent;border:1px dashed var(--line2)}
+.yr.tot{border-style:solid;font-size:17px}
+</style>
 </head>
 <body>
 
@@ -815,6 +855,43 @@ main{max-width:760px;margin:0 auto;padding:30px 18px 80px}
  <div class="lxtabs" id="ent"><button data-t="learn" aria-pressed="true">Apprendre</button><button data-t="scn" aria-pressed="false">Scènes</button><button data-t="hear" aria-pressed="false">Comprendre</button><button data-t="rep" aria-pressed="false">Répondre</button><button data-t="bld" aria-pressed="false">Construire</button><button data-t="flash" aria-pressed="false">Flashcards</button><button data-t="num" aria-pressed="false">Chiffres et heures</button></div>
  <div id="enb"></div>
 </section>
+<section class="game" id="g-culture" hidden>
+ <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Culture G</h2><p>117 questions sur huit thèmes, de l'histoire au Nord en passant par le cinéma.</p></div>
+ <details class="how"><summary><i>?</i>Comment jouer</summary><div class="hb2"><ul><li>Choisis un thème, ou « Tout » pour mélanger.</li><li>« 10 questions » : une série courte, avec un score sur 10.</li><li>« Mort subite » : on continue tant que tu ne te trompes pas.</li><li>Ton meilleur score est gardé pour chaque thème.</li></ul></div></details>
+ <div class="bar"><div class="seg" id="cgmode" role="group" aria-label="Mode"><button data-v="10">10 questions</button><button data-v="mort">Mort subite</button></div><div class="stat"><div><b id="cgbs">–</b><span>record</span></div></div></div>
+ <div class="chips" id="cgth"></div>
+ <div id="cgb"></div>
+</section>
+<section class="game" id="g-recit" hidden>
+ <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>La tombe du scribe</h2><p>Une histoire dont tu es le héros. Louxor, 1923 : à toi de faire les bons choix.</p></div>
+ <details class="how"><summary><i>?</i>Comment jouer</summary><div class="hb2"><ul><li>Lis le passage, puis choisis ce que tu fais.</li><li>Il y a plusieurs fins, et une seule vraiment heureuse.</li><li>Tu peux revenir en arrière d'un choix, ou recommencer.</li><li>Ta progression est gardée : tu reprends là où tu t'étais arrêté.</li></ul></div></details>
+ <p class="mut" id="rcen"></p>
+ <div id="rcb"></div>
+ <h3 class="enh">Les fins</h3><div class="rcfin" id="rcfin"></div>
+</section>
+<section class="game" id="g-souvenirs" hidden>
+ <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Carnet de souvenirs</h2><p>Vingt questions pour garder une trace de la semaine, pendant que tout est encore frais.</p></div>
+ <details class="how"><summary><i>?</i>Comment ça marche</summary><div class="hb2"><ul><li>Réponds aux questions que tu veux, dans l'ordre que tu veux. Tout est enregistré au fur et à mesure.</li><li>Rien ne quitte ton téléphone.</li><li>« Copier ou partager » rassemble tes réponses en un seul texte, à coller dans tes notes ou à envoyer à Cass.</li></ul></div></details>
+ <div class="bar"><div class="stat"><div><b id="svn">0</b><span>réponses</span></div></div><button class="pri" id="svcp">Copier ou partager</button></div><p class="msg" id="svm"></p>
+ <div id="svb"></div>
+</section>
+<section class="game" id="g-navale" hidden>
+ <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Bataille navale</h2><p>Coule les cinq navires de l'ordinateur avant qu'il ne coule les tiens.</p></div>
+ <details class="how"><summary><i>?</i>Comment jouer</summary><div class="hb2"><ul><li>Touche une case de la grande grille pour tirer.</li><li>Touché : tu rejoues. Dans l'eau : l'ordinateur tire à son tour, et rejoue tant qu'il touche.</li><li>Chaque flotte : un porte-avions (5 cases), un cuirassé (4), deux croiseurs (3) et un torpilleur (2). Les navires ne se touchent jamais, même en diagonale.</li><li>Ta flotte est sur la petite grille du bas.</li></ul><p class="tip">Tire une case sur deux, en damier : aucun navire ne peut passer entre tes tirs.</p></div></details>
+ <div class="bar"><div class="stat"><div><b id="bnl1">5</b><span>navires adverses</span></div><div><b id="bnl2">5</b><span>tes navires</span></div><div><b id="bnw">0</b><span>victoires</span></div></div><button id="bnn">Nouvelle partie</button></div>
+ <p class="msg" id="bnm"></p>
+ <div class="bng" id="bnai"></div>
+ <h3 class="enh">Ta flotte</h3><div class="bng small" id="bnme"></div>
+</section>
+<section class="game" id="g-yams" hidden>
+ <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Yams</h2><p>Cinq dés, trois lancers par tour, treize cases à remplir. Fais le plus gros score.</p></div>
+ <details class="how"><summary><i>?</i>Comment jouer</summary><div class="hb2"><ul><li>Lance les dés. Touche ceux que tu veux garder, puis relance les autres, deux fois au maximum.</li><li>Ensuite, choisis une case : le score qu'elle rapporterait est affiché. Une case ne sert qu'une fois, et on peut y mettre zéro.</li><li>En haut, si les As à Six font 63 points ou plus, tu gagnes 35 points de bonus.</li></ul><p class="tip">Viser trois dés de chaque valeur en haut, c'est exactement 63 : le bonus est souvent plus rentable qu'une suite ratée.</p></div></details>
+ <div class="bar"><div class="stat"><div><b id="ymt">0</b><span>points</span></div><div><b id="ymb">–</b><span>record</span></div></div></div>
+ <div class="dice" id="ymd"></div>
+ <div class="bar" style="justify-content:center"><button class="pri" id="ymr">Lancer les dés</button></div>
+ <p class="msg" id="ymm"></p>
+ <div class="ysc" id="yms"></div>
+</section>
 <section class="game" id="g-lectures" hidden>
  <div class="gh"><button class="back"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Activités</button><h2>Lectures</h2><p>99 chapitres illustrés : l'Égypte, l'avion, le Nord, l'espace, le vélo, les écrans, la tech, les animaux, les grandes inventions, les voyages, le Parti communiste, le halal et les énigmes de l'histoire. Quelques questions à la fin de chacun.</p></div>
  <div id="lec"></div>
@@ -1042,6 +1119,11 @@ $('#mtop').addEventListener('click',()=>$('#map').scrollIntoView({behavior:'smoo
 /* ---------- Accueil ---------- */
 const IC={
  respirer:'<circle cx="16" cy="16" r="12"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.8" class="a"/>',
+ recit:'<path d="M6 5h15l5 5v17H6z"/><path d="M21 5v5h5"/><path d="M10 15h12M10 19h12M10 23h7" class="l"/><circle cx="23" cy="23" r="2.4" class="a"/>',
+ culture:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/><circle cx="24.5" cy="7.5" r="2.4" class="a"/>',
+ souvenirs:'<rect x="6" y="4" width="20" height="24" rx="2"/><path d="M10 10h12M10 14h12M10 18h8" class="l"/><path d="M19 27l7-7 2 2-7 7h-2z" class="a"/>',
+ navale:'<path d="M4 20h24l-3 6H7z"/><path d="M10 20v-6h9v6M14 14V7l6 3-6 2" /><path d="M3 29c3-2 5-2 8 0s5 2 8 0 5-2 8 0" class="a l"/>',
+ yams:'<rect x="4" y="9" width="14" height="14" rx="3"/><rect x="15" y="5" width="13" height="13" rx="3" class="a"/><circle cx="8" cy="13" r="1" /><circle cx="14" cy="19" r="1"/><circle cx="11" cy="16" r="1"/>',
  anglais:'<path d="M3 6h17v11H10l-5 4v-4H3z"/><path d="M14 14h15v10h-2v4l-5-4h-8z" class="a"/><path d="M7 10h9M7 13h5" class="l"/>',
  lexique:'<path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M11 12.5h10M11 16h6" class="a l"/>',
  lectures:'<path d="M4 8c4-2 8-2 12 1v16c-4-3-8-3-12-1z"/><path d="M28 8c-4-2-8-2-12 1v16c4-3 8-3 12-1z"/><path d="M8 13h4M20 13h4" class="a l"/>',
@@ -1071,9 +1153,10 @@ IC.taquin='<rect x="4" y="4" width="24" height="24" rx="2"/><path d="M12 4v24M20
 IC.motmystere='<rect x="3" y="11" width="6" height="10" rx="1.5"/><rect x="10.5" y="11" width="6" height="10" rx="1.5" class="a"/><rect x="18" y="11" width="6" height="10" rx="1.5"/><path d="M26 11v10"/>';
 const GROUPS=[
  ["Souffler","Quand l'avion bouge ou que l'esprit s'emballe.",[["respirer","Respirer","Respiration guidée, de 3 à 10 minutes"],["vraifaux","Vrai ou faux en avion","Trente-deux idées reçues"]]],
+ ["S'évader","Une histoire à choix, un grand quiz, et tes souvenirs à écrire avant qu'ils s'effacent.",[["recit","La tombe du scribe","Une histoire dont tu es le héros"],["culture","Culture G","117 questions, huit thèmes"],["souvenirs","Carnet de souvenirs","Vingt questions sur la semaine"]]],
  [RET?"Pour la route":"Avant d'atterrir",RET?"Revoir ce que tu as vécu là-bas, ou ce que tu as manqué.":"Arriver avec quelques mots et un peu d'histoire en tête.",[["lexique","Parler égyptien","Mots, phrases et exercices"],["anglais","Anglais de survie","Scènes, phrases, écoute"],["lectures","Lectures","99 chapitres illustrés"],["egypte","Quiz Égypte","Quarante questions"],["hiero","Hiéroglyphes","Ton prénom en cartouche"]]],
  RET?["Le retour","De l'aéroport de Sharm jusqu'à la sortie de Roissy.",[["retour","Rentrer à Paris","Aéroport, contrôles et douane"],["change","Convertisseur","Euros et livres égyptiennes"]]]:["Sur place","Les premières heures en Égypte, sans réseau ni calcul mental.",[["arrivee","Arriver à Sharm","Visa, contrôles et transfert"],["change","Convertisseur","Euros et livres égyptiennes"]]],
- ["Jouer","Des parties courtes ou longues, reprises là où tu les as laissées.",[["enigmes","Énigmes","Cinquante casse-têtes"],["picross","Logimage","Vingt dessins, jusqu'au 15 × 15"],["nil","Le Nil à irriguer","Canaux à faire pivoter"],["motsmeles","Mots mêlés","Quatre thèmes, grilles infinies"],["solitaire","Solitaire","Le Klondike classique"],["code","Code secret","Quatre pierres, dix essais"],["memory","Memory du Nil","8 ou 18 paires à retrouver"],["pendu","Le mot du pharaon","Le pendu, version pyramide"],["2048","2048","Jusqu'à la tuile noire et or"],["sudoku","Sudoku","Trois niveaux, grilles infinies"],["demineur","Démineur","Appui long pour un drapeau"],["dev","Quiz dev","Quarante pièges de code"],["quatre","Quatre alignés","Contre l'ordinateur, 3 niveaux"],["reversi","Reversi","Retourne les pions adverses"],["mancala","Mancala","Semer des graines, remplir son grenier"],["taquin","Taquin","Trois tailles de grille"],["motmystere","Mot mystère","Cinq lettres, six essais"]]]
+ ["Jouer","Des parties courtes ou longues, reprises là où tu les as laissées.",[["enigmes","Énigmes","Cinquante casse-têtes"],["picross","Logimage","Vingt dessins, jusqu'au 15 × 15"],["nil","Le Nil à irriguer","Canaux à faire pivoter"],["motsmeles","Mots mêlés","Quatre thèmes, grilles infinies"],["solitaire","Solitaire","Le Klondike classique"],["code","Code secret","Quatre pierres, dix essais"],["memory","Memory du Nil","8 ou 18 paires à retrouver"],["pendu","Le mot du pharaon","Le pendu, version pyramide"],["2048","2048","Jusqu'à la tuile noire et or"],["sudoku","Sudoku","Trois niveaux, grilles infinies"],["demineur","Démineur","Appui long pour un drapeau"],["dev","Quiz dev","Quarante pièges de code"],["quatre","Quatre alignés","Contre l'ordinateur, 3 niveaux"],["reversi","Reversi","Retourne les pions adverses"],["mancala","Mancala","Semer des graines, remplir son grenier"],["taquin","Taquin","Trois tailles de grille"],["motmystere","Mot mystère","Cinq lettres, six essais"],["navale","Bataille navale","Contre l'ordinateur"],["yams","Yams","Cinq dés, treize cases"]]]
 ];
 function tiles(){
  const B={enigmes:()=>{const n=Object.values(S.get('en',{})).filter(v=>v===1).length;return n?n+' sur 50 trouvées':''},
@@ -1082,6 +1165,11 @@ function tiles(){
   pendu:()=>{const b=S.get('pbest',0);return b?'Meilleure série : '+b:''},
   picross:()=>{const n=Object.values(S.get('pxst',{})).filter(v=>v&&v.ok).length;return n?n+' sur 20 dessins':''},
   quatre:()=>{const n=S.get('p4w',0);return n?n+' victoire'+(n>1?'s':''):''},reversi:()=>{const n=S.get('rvw',0);return n?n+' victoire'+(n>1?'s':''):''},mancala:()=>{const n=S.get('mcw',0);return n?n+' victoire'+(n>1?'s':''):''},taquin:()=>{const b=S.get('tqbest',{})[3];return b?'Record 3 × 3 : '+b+' coup'+(b>1?'s':''):''},motmystere:()=>{const n=S.get('mtstreak',0);return n?'Série : '+n:''},
+  culture:()=>{const b=S.get('cgbest',{}),t=b['Tout|10'],m=b['Tout|mort'];return t?'Record : '+t+' sur 10':m?'Mort subite : '+m:''},
+  recit:()=>{const n=Object.keys(S.get('rcends',{})).length;return n?n+' fin'+(n>1?'s':'')+' sur 5':''},
+  souvenirs:()=>{const n=Object.values(S.get('sv',{})).filter(v=>v&&v.trim()).length;return n?n+' réponse'+(n>1?'s':''):''},
+  navale:()=>{const n=S.get('bnw',0);return n?n+' victoire'+(n>1?'s':''):''},
+  yams:()=>{const b=S.get('ymbest',0);return b?'Record : '+b:''},
   anglais:()=>{const n=Object.keys(S.get('enk',{})).length,c=Object.keys(S.get('ensc',{})).length;return [n?n+' phrases sues':'',c?c+' scène'+(c>1?'s':'')+' sur 7':''].filter(Boolean).join(' · ')},
   lectures:()=>{const n=Object.keys(S.get('lu',{})).length;return n?n+' sur 99 lus':''}};
  $('#tiles').innerHTML=GROUPS.map(([h,d,l])=>`<section class="grp"><div class="gt"><h3>${h}</h3><p>${d}</p></div><div class="tg">${l.map(([id,n,ds])=>{const m=B[id]?B[id]():'';return`<button class="tile${l.length===1?' wide':''}" data-g="${id}"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true">${IC[id]}</svg><span class="tw"><span class="tt">${n}</span><span class="td">${ds}</span></span>${m?`<span class="tm">${m}</span>`:''}</button>`}).join('')}</div></section>`).join('');
@@ -3459,6 +3547,319 @@ body.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)retur
   body.querySelectorAll("[data-d]").forEach((x,k)=>{if(dq.o[k].c)x.classList.add("ok");else if(x===b)x.classList.add("ko")});
   ex.hidden=false;ex.textContent=(r.c?"Exact. ":"Raté. ")+(dq.q.au?`On t'a dit « ${dq.q.sp} ». `:"")+(dq.q.x||"");const n=document.createElement("button");n.className="pri";n.dataset.n="1";n.textContent="Suivante";ex.after(n)}});
 INIT.anglais=()=>{if(!body.innerHTML)draw()};
+})();
+
+const CG=[
+// [thème, question, bonne réponse, faux1, faux2, faux3, explication]
+["Histoire","En quelle année la Bastille a-t-elle été prise ?","1789","1792","1776","1815","Le 14 juillet 1789, devenu fête nationale en 1880."],
+["Histoire","Qui était le premier président de la Ve République ?","Charles de Gaulle","Georges Pompidou","Vincent Auriol","René Coty","Élu en décembre 1958, entré en fonction en janvier 1959."],
+["Histoire","Quelle bataille marque la défaite définitive de Napoléon en 1815 ?","Waterloo","Austerlitz","Trafalgar","Iéna","Waterloo se trouve en Belgique, au sud de Bruxelles."],
+["Histoire","En quelle année le mur de Berlin est-il tombé ?","1989","1991","1985","1961","Le 9 novembre 1989. Il avait été construit en 1961."],
+["Histoire","Qui a été guillotiné le 21 janvier 1793 ?","Louis XVI","Robespierre","Danton","Louis XIV","Marie-Antoinette le sera en octobre de la même année."],
+["Histoire","Quel jour a eu lieu le débarquement en Normandie ?","6 juin 1944","8 mai 1945","11 novembre 1918","25 août 1944","Le D-Day, sur cinq plages de Normandie."],
+["Histoire","Quel roi a fait construire le château de Versailles tel qu'on le connaît ?","Louis XIV","François Ier","Henri IV","Louis XVI","Le Roi-Soleil s'y installe avec la cour en 1682."],
+["Histoire","En quelle année les femmes votent-elles pour la première fois en France ?","1945","1918","1936","1968","Droit accordé en 1944, premier vote aux municipales d'avril 1945."],
+["Histoire","Qui a découvert l'Amérique pour les Européens en 1492 ?","Christophe Colomb","Vasco de Gama","Magellan","Jacques Cartier","Il pensait avoir atteint les Indes."],
+["Histoire","Quelle reine d'Égypte était l'alliée de Jules César puis de Marc Antoine ?","Cléopâtre","Néfertiti","Hatchepsout","Néfertari","Cléopâtre VII, dernière souveraine de la dynastie des Ptolémées."],
+["Histoire","Quel empereur romain aurait joué de la lyre pendant l'incendie de Rome, selon la légende ?","Néron","Auguste","Caligula","Trajan","En réalité, il n'était sans doute même pas à Rome au début du feu."],
+["Histoire","En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?","1969","1961","1972","1957","Neil Armstrong, le 21 juillet 1969 (heure française)."],
+["Histoire","Qui a écrit le « J'accuse » en 1898 pendant l'affaire Dreyfus ?","Émile Zola","Victor Hugo","Jean Jaurès","Clemenceau","Publié dans L'Aurore, journal dirigé par Clemenceau."],
+["Histoire","Quelle guerre a opposé la France et l'Angleterre de 1337 à 1453 ?","La guerre de Cent Ans","La guerre de Trente Ans","La guerre de Sept Ans","Les guerres de Religion","Elle a duré en fait 116 ans, avec des trêves."],
+["Histoire","En quelle année l'euro est-il arrivé dans les portefeuilles ?","2002","1999","2000","2005","Il existait dès 1999, mais seulement pour les banques et les marchés."],
+["Géographie","Quel est le plus long fleuve de France ?","La Loire","La Seine","Le Rhône","La Garonne","Environ 1 000 km, du Massif central à l'Atlantique."],
+["Géographie","Quelle est la capitale de l'Australie ?","Canberra","Sydney","Melbourne","Perth","Une ville créée exprès pour départager Sydney et Melbourne."],
+["Géographie","Quel est le plus haut sommet d'Europe occidentale ?","Le mont Blanc","Le Cervin","Le mont Rose","L'Etna","Environ 4 805 m, sa hauteur varie avec la glace."],
+["Géographie","Combien de pays ont une frontière terrestre avec la France métropolitaine ?","8","6","5","10","Belgique, Luxembourg, Allemagne, Suisse, Italie, Monaco, Andorre, Espagne."],
+["Géographie","Quel océan borde l'est des États-Unis ?","L'Atlantique","Le Pacifique","L'océan Indien","L'Arctique","Le Pacifique borde la côte ouest."],
+["Géographie","Quel est le plus grand pays du monde par la superficie ?","La Russie","Le Canada","La Chine","Les États-Unis","Plus de 17 millions de km², près de 31 fois la France."],
+["Géographie","Quelle mer sépare l'Égypte de l'Arabie saoudite ?","La mer Rouge","La Méditerranée","La mer Noire","La mer Morte","Sharm el-Sheikh est sur sa rive, au bout du Sinaï."],
+["Géographie","Dans quel pays se trouve Marrakech ?","Le Maroc","La Tunisie","L'Algérie","L'Égypte","Surnommée la ville rouge."],
+["Géographie","Quelle est la capitale du Canada ?","Ottawa","Toronto","Montréal","Vancouver","Elle se trouve en Ontario, à la limite du Québec."],
+["Géographie","Quel détroit sépare l'Europe de l'Afrique ?","Gibraltar","Le Bosphore","Ormuz","Le Pas-de-Calais","À peine 14 km au plus étroit."],
+["Géographie","Quel est le désert le plus grand d'Afrique ?","Le Sahara","Le Kalahari","Le Namib","Le Sinaï","Environ 9 millions de km²."],
+["Géographie","Quel pays a la forme d'une botte ?","L'Italie","La Grèce","Le Portugal","La Croatie","La Sicile est le ballon que la botte s'apprête à frapper."],
+["Géographie","Quel est le plus grand océan du monde ?","Le Pacifique","L'Atlantique","L'océan Indien","L'Antarctique","Il couvre près d'un tiers de la planète."],
+["Géographie","Dans quelle ville se trouve la Sagrada Família ?","Barcelone","Madrid","Séville","Lisbonne","Commencée en 1882, l'œuvre de Gaudí est toujours en chantier."],
+["Sciences","Quelle planète est la plus proche du Soleil ?","Mercure","Vénus","Mars","La Terre","Une année y dure 88 jours."],
+["Sciences","Quel est le symbole chimique de l'or ?","Au","Or","Ag","Go","Du latin aurum. Ag, c'est l'argent."],
+["Sciences","Combien d'os compte le squelette d'un adulte ?","206","150","300","412","Un bébé en a plus de 300, qui se soudent en grandissant."],
+["Sciences","À quelle température l'eau bout-elle au niveau de la mer ?","100 °C","90 °C","120 °C","80 °C","En altitude, elle bout plus tôt : vers 85 °C au sommet du mont Blanc."],
+["Sciences","Quel gaz les plantes absorbent-elles pour faire la photosynthèse ?","Le dioxyde de carbone","L'oxygène","L'azote","L'hélium","Elles rejettent de l'oxygène."],
+["Sciences","Quelle est la planète la plus grande du système solaire ?","Jupiter","Saturne","Neptune","Uranus","Plus de 1 300 Terres tiendraient dedans."],
+["Sciences","Quel organe pompe le sang dans le corps ?","Le cœur","Le foie","Les poumons","Les reins","Environ 100 000 battements par jour."],
+["Sciences","Qui a formulé la théorie de la relativité ?","Albert Einstein","Isaac Newton","Marie Curie","Stephen Hawking","Restreinte en 1905, générale en 1915."],
+["Sciences","Combien de temps met la lumière du Soleil pour arriver jusqu'à nous ?","Environ 8 minutes","Instantanément","Environ 1 heure","Environ 8 secondes","Elle parcourt 150 millions de km à 300 000 km/s."],
+["Sciences","Quel est l'animal terrestre le plus rapide ?","Le guépard","Le lion","L'antilope","Le lévrier","Plus de 100 km/h en pointe, sur de courtes distances."],
+["Sciences","Quel est le plus grand animal ayant jamais vécu ?","La baleine bleue","Le diplodocus","Le mammouth","Le requin-baleine","Jusqu'à 30 mètres et 150 tonnes ou plus."],
+["Sciences","Qui a découvert la pénicilline ?","Alexander Fleming","Louis Pasteur","Marie Curie","Robert Koch","Par hasard, en 1928, sur une boîte de culture oubliée."],
+["Sciences","Combien de chromosomes a un être humain ?","46","23","48","64","23 paires : la moitié vient de chaque parent."],
+["Sciences","Quelle est l'unité de la puissance électrique ?","Le watt","Le volt","L'ampère","L'ohm","Du nom de James Watt, ingénieur de la machine à vapeur."],
+["Sciences","Quel métal est liquide à température ambiante ?","Le mercure","Le plomb","L'étain","Le zinc","Il gèle à −39 °C."],
+["Sport","Combien de joueurs une équipe de football aligne-t-elle sur le terrain ?","11","10","12","9","Gardien compris."],
+["Sport","Quel pays a gagné la Coupe du monde de football en 2018 ?","La France","La Croatie","L'Allemagne","Le Brésil","4-2 contre la Croatie en finale, à Moscou."],
+["Sport","Quel est le record de victoires au Tour de France ?","5 victoires","6 victoires","7 victoires","8 victoires","Atteint par Anquetil, Merckx, Hinault et Indurain. Les 7 victoires de Lance Armstrong ont été annulées pour dopage."],
+["Sport","Comment appelle-t-on le maillot du leader du Tour de France ?","Le maillot jaune","Le maillot vert","Le maillot à pois","Le maillot blanc","Jaune comme le papier du journal L'Auto, organisateur du premier Tour en 1903."],
+["Sport","Quelle course cycliste est surnommée « l'Enfer du Nord » ?","Paris-Roubaix","Milan-San Remo","Liège-Bastogne-Liège","Le Tour des Flandres","Pour ses secteurs pavés, dont la Trouée d'Arenberg, tout près de Raismes."],
+["Sport","Combien de points vaut un essai au rugby à XV ?","5","3","4","7","On peut ensuite le transformer pour 2 points de plus."],
+["Sport","Dans quel sport utilise-t-on un volant ?","Le badminton","Le squash","Le tennis de table","Le padel","Le volant peut dépasser 400 km/h sur un smash."],
+["Sport","Où ont eu lieu les Jeux olympiques d'été de 2024 ?","Paris","Los Angeles","Tokyo","Londres","Cent ans après les Jeux de Paris 1924."],
+["Sport","Combien de temps dure un match de basket NBA, hors prolongations ?","48 minutes","40 minutes","60 minutes","90 minutes","Quatre quarts-temps de 12 minutes. En Europe, c'est 4 × 10."],
+["Sport","Quel club de football joue au stade Bollaert-Delelis ?","Le RC Lens","Le LOSC","Valenciennes","Le PSG","Un stade de 38 000 places dans une ville de 30 000 habitants."],
+["Sport","Quel tennisman a gagné Roland-Garros 14 fois ?","Rafael Nadal","Roger Federer","Novak Djokovic","Björn Borg","Un record jamais vu dans un tournoi du Grand Chelem."],
+["Sport","Combien de trous compte un parcours de golf classique ?","18","9","12","21","On peut aussi jouer des parcours de 9 trous."],
+["Sport","Dans quelle ville se trouve le stade du club de football de Valenciennes ?","Valenciennes, au stade du Hainaut","Lens","Lille","Denain","Inauguré en 2011, il remplace le vieux stade Nungesser."],
+["Sport","Quel pays a inventé le judo ?","Le Japon","La Chine","La Corée","La Thaïlande","Créé par Jigoro Kano à la fin du XIXe siècle."],
+["Sport","Combien de sets faut-il gagner pour remporter un match de tennis masculin en Grand Chelem ?","3","2","4","5","Les matchs se jouent en 5 sets maximum."],
+["Cinéma et séries","Qui a réalisé « Titanic » (1997) ?","James Cameron","Steven Spielberg","Ridley Scott","Christopher Nolan","Il a aussi réalisé « Avatar » et « Terminator »."],
+["Cinéma et séries","Dans « Bienvenue chez les Ch'tis », où est muté Philippe Abrams ?","Bergues","Lille","Dunkerque","Arras","Une petite ville du Nord, près de Dunkerque."],
+["Cinéma et séries","Quel acteur joue Iron Man dans les films Marvel ?","Robert Downey Jr.","Chris Evans","Chris Hemsworth","Mark Ruffalo","De 2008 à « Avengers : Endgame » en 2019."],
+["Cinéma et séries","Dans quelle série suit-on Walter White, professeur de chimie ?","Breaking Bad","Narcos","The Wire","Better Call Saul","« Better Call Saul » en est la suite… qui se passe surtout avant."],
+["Cinéma et séries","Quel film français a fait le plus d'entrées en France ?","Bienvenue chez les Ch'tis","Intouchables","La Grande Vadrouille","Astérix : Mission Cléopâtre","Plus de 20 millions d'entrées en 2008."],
+["Cinéma et séries","Comment s'appelle l'école de sorciers de Harry Potter ?","Poudlard","Beauxbâtons","Durmstrang","Mordor","Hogwarts en anglais."],
+["Cinéma et séries","Dans « Le Roi Lion », comment s'appelle le père de Simba ?","Mufasa","Scar","Rafiki","Pumbaa","Scar est son frère, l'oncle de Simba."],
+["Cinéma et séries","Dans quelle série trouve-t-on le Trône de fer ?","Game of Thrones","The Witcher","Vikings","Le Seigneur des anneaux","Adaptée des romans de George R. R. Martin."],
+["Cinéma et séries","Quel duo joue dans « Intouchables » ?","François Cluzet et Omar Sy","Jean Dujardin et Gilles Lellouche","Kad Merad et Dany Boon","Gad Elmaleh et Jamel Debbouze","Omar Sy a reçu le César du meilleur acteur."],
+["Cinéma et séries","Quelle saga met en scène les Jedi et les Sith ?","Star Wars","Star Trek","Dune","Matrix","Le premier film sort en 1977."],
+["Cinéma et séries","Dans « Les Bronzés », où se passent les vacances du premier film ?","En Côte d'Ivoire","Au ski","En Égypte","En Grèce","Le Club Med d'Assinie. Le deuxième film se passe au ski."],
+["Cinéma et séries","Quel réalisateur a fait « Inception » et « Interstellar » ?","Christopher Nolan","Denis Villeneuve","Quentin Tarantino","David Fincher","Il a aussi signé la trilogie « The Dark Knight »."],
+["Cinéma et séries","Dans « Stranger Things », comment s'appelle la petite ville ?","Hawkins","Riverdale","Twin Peaks","Springfield","Dans l'Indiana, dans les années 1980."],
+["Cinéma et séries","Quel film d'animation raconte l'histoire d'un rat cuisinier à Paris ?","Ratatouille","Le Monde de Nemo","Coco","Là-haut","Un Pixar de 2007, avec le rat Rémy."],
+["Cinéma et séries","Qui joue Jack Sparrow dans « Pirates des Caraïbes » ?","Johnny Depp","Orlando Bloom","Brad Pitt","Leonardo DiCaprio","Il dit s'être inspiré de Keith Richards, guitariste des Rolling Stones."],
+["Musique","Quel groupe a chanté « Bohemian Rhapsody » ?","Queen","The Beatles","Pink Floyd","Led Zeppelin","Sortie en 1975, chantée par Freddie Mercury."],
+["Musique","Qui chante « Formidable » et « Alors on danse » ?","Stromae","Maître Gims","Orelsan","Angèle","Stromae est belge, de son vrai nom Paul Van Haver."],
+["Musique","Combien de cordes compte une guitare classique ?","6","4","5","12","La guitare basse en a généralement 4."],
+["Musique","De quel pays vient le groupe ABBA ?","La Suède","La Norvège","Le Danemark","Les Pays-Bas","Révélé par sa victoire à l'Eurovision 1974 avec « Waterloo »."],
+["Musique","Qui a composé « La Lettre à Élise » ?","Beethoven","Mozart","Chopin","Bach","Il était devenu presque sourd à la fin de sa vie."],
+["Musique","Quel chanteur était surnommé le « King » ?","Elvis Presley","Michael Jackson","Frank Sinatra","Johnny Cash","Michael Jackson, lui, était le « roi de la pop »."],
+["Musique","Qui chantait « Les Corons », hymne du bassin minier ?","Pierre Bachelet","Renaud","Jacques Brel","Johnny Hallyday","Une chanson de 1982, reprise dans le stade de Lens à chaque match."],
+["Musique","Quel rappeur français a sorti « Civilisation » en 2021 ?","Orelsan","Nekfeu","Booba","PNL","Un Caennais, connu aussi pour « Basique »."],
+["Musique","Combien de notes compte une gamme classique (do ré mi…) ?","7","8","5","12","Do, ré, mi, fa, sol, la, si, puis on revient au do."],
+["Musique","De quelle ville viennent les Beatles ?","Liverpool","Londres","Manchester","Birmingham","Ils ont débuté au Cavern Club."],
+["Musique","Qui a chanté « Thriller » ?","Michael Jackson","Prince","Madonna","Whitney Houston","L'album le plus vendu de tous les temps."],
+["Musique","Quel instrument joue un pianiste ?","Le piano","L'orgue","Le clavecin","L'accordéon","88 touches sur un piano moderne."],
+["Musique","Qui chante « Je veux » et « Papillon de lumière » ?","Zaz","Louane","Indila","Vianney","Zaz a commencé en chantant dans les rues de Montmartre."],
+["Musique","Quel groupe anglais a sorti « Wonderwall » ?","Oasis","Blur","Coldplay","Radiohead","Le groupe des frères Gallagher, de Manchester."],
+["Musique","Quel chanteur belge a écrit « Ne me quitte pas » ?","Jacques Brel","Salvatore Adamo","Stromae","Arno","Écrite en 1959."],
+["Langue française","Quel est le pluriel de « cheval » ?","Chevaux","Chevals","Chevaus","Chevales","Comme journal, journaux. Mais on dit des festivals et des carnavals."],
+["Langue française","Que veut dire « procrastiner » ?","Remettre au lendemain","Se dépêcher","Mentir","Parler fort","Du latin cras, « demain »."],
+["Langue française","Quel mot est un synonyme de « éphémère » ?","Passager","Éternel","Lourd","Sombre","Qui ne dure qu'un jour, au sens propre."],
+["Langue française","Comment s'écrit correctement ce mot ?","Développement","Dévelopement","Développemment","Dévellopement","Un seul l, deux p."],
+["Langue française","Que signifie l'expression « poser un lapin » ?","Ne pas venir à un rendez-vous","Faire une blague","Payer l'addition","Partir en avance","Au XIXe siècle, « lapin » désignait un client qui ne payait pas."],
+["Langue française","Que signifie « avoir le cafard » ?","Être déprimé","Avoir peur","Être en retard","Avoir faim","Baudelaire a popularisé l'expression."],
+["Langue française","Quel mot désigne un mot qui se lit dans les deux sens, comme « kayak » ?","Un palindrome","Un anagramme","Un homonyme","Un acronyme","Autres exemples : radar, rotor, été."],
+["Langue française","En ch'ti, que veut dire « dracher » ?","Pleuvoir à verse","Avoir froid","Manger","Rigoler","Une drache, c'est une grosse averse."],
+["Langue française","En ch'ti, qu'est-ce qu'un « babache » ?","Un nigaud","Un gâteau","Un vélo","Un ami","Un benêt, quelqu'un d'un peu niais."],
+["Langue française","Que signifie « tirer les vers du nez » ?","Faire parler quelqu'un","Se moucher","Mentir","Être curieux","Obtenir une information par la ruse."],
+["Langue française","Quel est le féminin de « loup » ?","Louve","Loupe","Loupette","Louvette","Une louvette, c'est une petite louve."],
+["Langue française","Combien y a-t-il de lettres dans l'alphabet français ?","26","24","28","25","Dont 6 voyelles : a, e, i, o, u, y."],
+["Langue française","Que veut dire « avoir un poil dans la main » ?","Être paresseux","Être poilu","Être avare","Être maladroit","Tellement inactif que le poil a eu le temps de pousser."],
+["Langue française","Quel mot est mal orthographié ?","Language","Langage","Bagage","Courage","En français, on écrit langage, sans u."],
+["Nord et France","Quelle est la préfecture du Nord ?","Lille","Valenciennes","Douai","Dunkerque","Lille est aussi la capitale des Hauts-de-France."],
+["Nord et France","Quel géant de Douai défile chaque été avec sa famille ?","Gayant","Martin et Martine","Reuze","Pierrot Bimberlot","Les géants du Nord sont inscrits au patrimoine immatériel de l'Unesco."],
+["Nord et France","Quel fromage du Nord est réputé pour son odeur très forte ?","Le maroilles","Le comté","Le brie","Le cantal","Il est à la base de la flamiche et de la tarte au maroilles."],
+["Nord et France","Combien de départements compte la France, outre-mer compris ?","101","95","96","110","96 en métropole, 5 en outre-mer."],
+["Nord et France","Quelle ville accueille le musée du Louvre-Lens ?","Lens","Lille","Arras","Liévin","Ouvert en 2012 sur une ancienne fosse minière."],
+["Nord et France","Quelle forêt borde Raismes ?","La forêt de Raismes-Saint-Amand-Wallers","La forêt de Mormal","La forêt de Compiègne","La forêt de Nieppe","Elle abrite la célèbre Trouée d'Arenberg de Paris-Roubaix."],
+["Nord et France","Quelle spécialité sucrée vient de Cambrai ?","Les bêtises","Les macarons","Les bergamotes","Les calissons","Selon la légende, née d'une erreur d'un apprenti confiseur."],
+["Nord et France","Quelle est la devise de la France ?","Liberté, Égalité, Fraternité","Travail, Famille, Patrie","Honneur et Patrie","Un pour tous, tous pour un","« Travail, Famille, Patrie » était celle du régime de Vichy."],
+["Nord et France","Quelle grande braderie a lieu à Lille chaque premier week-end de septembre ?","La Braderie de Lille","La Foire du Trône","Les Fêtes de Bayonne","La Fête des Lumières","Avec ses tas de coquilles de moules devant les restaurants."],
+["Nord et France","Quel peintre a beaucoup peint la cathédrale de Rouen ?","Claude Monet","Van Gogh","Renoir","Matisse","Une trentaine de toiles à différentes heures du jour."],
+["Nord et France","Dans quelle ville du Nord le carnaval se termine-t-il par un lancer de harengs ?","Dunkerque","Lille","Calais","Boulogne-sur-Mer","Lancés depuis le balcon de l'hôtel de ville."],
+["Nord et France","Combien de régions compte la France métropolitaine depuis 2016 ?","13","22","18","10","18 en comptant les 5 régions d'outre-mer."],
+["Nord et France","Quelle boisson accompagne traditionnellement le welsh ?","La bière","Le cidre","Le vin rouge","Le café","Le welsh : pain, jambon, cheddar fondu à la bière."],
+["Nord et France","Dans quelle ville du Nord est né le général de Gaulle ?","Lille","Arras","Douai","Cambrai","Le 22 novembre 1890, dans la maison de ses grands-parents, rue Princesse."]
+];
+const STORY={
+start:{t:`<p>Louxor, novembre 1923. Un an après la découverte de Toutânkhamon, toute la vallée des Rois rêve de trouver la prochaine tombe intacte.</p><p>Tu as vingt-cinq ans, tu viens de Valenciennes, et tu es le nouvel assistant du professeur Delvaux, un archéologue belge un peu fantasque. Ce matin, il frappe à ta porte, essoufflé, un papyrus à la main.</p><p>« Ce document parle de la tombe d'un scribe royal, Khâemouaset. Elle serait cachée sous nos pieds. Mais je ne suis pas le seul à le savoir… »</p>`,c:[["Lui demander qui d'autre est au courant","rival"],["Examiner le papyrus","papyrus"]]},
+rival:{t:`<p>« Sir Reginald Pyke, un collectionneur anglais. Il ne fouille pas pour la science : il vend tout à de riches clients. S'il trouve la tombe avant nous, elle finira en morceaux dans des salons de Londres. »</p><p>Delvaux déroule le papyrus sur la table.</p>`,c:[["Examiner le papyrus","papyrus"]]},
+papyrus:{t:`<p>Le texte est en hiératique, l'écriture rapide des scribes. Delvaux traduit à voix haute : « Là où le soleil se couche entre les deux sœurs, sous l'œil du faucon, dort celui qui écrivait pour le roi. »</p><p>« Les deux sœurs, ce sont sûrement deux sommets de la montagne thébaine. Le faucon… je n'en sais rien. »</p>`,c:[["Partir tout de suite dans la vallée","vallee"],["Aller d'abord au marché interroger un vieux guide","marche"]]},
+vallee:{t:`<p>Vous partez à dos d'âne avant la chaleur. Dans la vallée, les ouvriers d'autres chantiers vous observent. Au loin, un homme en costume blanc braque des jumelles sur vous.</p><p>« Pyke, grommelle Delvaux. Il nous suit. »</p>`,c:[["Faire semblant de fouiller ailleurs pour le tromper","leurre"],["L'ignorer et chercher les deux sommets","sommets"]]},
+marche:{t:`<p>Au souk de Louxor, un vieil homme, Hassan, a guidé des archéologues pendant cinquante ans. Il sourit en entendant « les deux sœurs ».</p><p>« Ce sont deux rochers jumeaux, au fond d'un ravin où personne ne va. Mon père disait qu'au coucher du soleil, l'ombre d'un des rochers prend la forme d'un oiseau. »</p><p>Il hésite. « Mais un Anglais m'a posé les mêmes questions hier, et il m'a offert beaucoup d'argent. »</p>`,c:[["Lui proposer de venir avec vous comme guide","hassan"],["Le remercier et partir seuls","sommets"]]},
+hassan:{t:`<p>Hassan accepte, à une condition : « Ce que vous trouverez restera en Égypte. » Delvaux lui serre la main. « C'est aussi ce que je veux. »</p><p>Il vous conduit par un sentier de chèvres jusqu'au ravin. Deux rochers presque identiques se dressent, rouges dans la lumière du soir.</p>`,c:[["Attendre le coucher du soleil","ombre"]]},
+leurre:{t:`<p>Vous plantez la tente et commencez à creuser au hasard, avec de grands gestes. Au bout d'une heure, l'homme aux jumelles s'éloigne. Le soir, vous filez discrètement par un autre chemin.</p><p>Mais vous avez perdu une journée, et vous ne savez toujours pas où sont les deux sœurs.</p>`,c:[["Retourner voir les gens du village","marche"],["Chercher seuls dans les ravins","perdu"]]},
+perdu:{t:`<p>Vous errez deux jours entre les falaises. L'eau vient à manquer, Delvaux se tord la cheville. Vous devez rentrer à Louxor bredouilles.</p><p>Une semaine plus tard, les journaux annoncent : « Sir Reginald Pyke découvre une tombe de scribe ». Les objets sont déjà en route vers l'Angleterre.</p>`,end:"ko",name:"Perdus dans la montagne"},
+sommets:{t:`<p>Vous repérez deux pics semblables au-dessus d'un ravin. Le chemin est raide. En bas, des traces de bottes toutes fraîches : quelqu'un est passé avant vous.</p>`,c:[["Suivre les traces","traces"],["Attendre le coucher du soleil pour comprendre l'énigme","ombre"]]},
+traces:{t:`<p>Les traces mènent à un trou creusé à la hâte. Des hommes de Pyke y ont trouvé… un simple puits vide. Ils sont repartis.</p><p>Delvaux sourit. « Ils ont creusé au mauvais endroit. Ils n'ont pas compris l'histoire du faucon. »</p>`,c:[["Attendre le soir","ombre"]]},
+ombre:{t:`<p>Le soleil descend entre les deux rochers. Peu à peu, l'ombre de l'un d'eux s'allonge sur la paroi d'en face et dessine une tête d'oiseau au bec crochu : un faucon, l'animal du dieu Horus.</p><p>L'œil du faucon tombe exactement sur une fissure dans la roche.</p>`,c:[["Dégager la fissure à la main","fissure"],["Marquer l'endroit et revenir demain avec des ouvriers","demain"]]},
+demain:{t:`<p>Vous plantez une petite pierre en repère et redescendez. Mais pendant la nuit, quelqu'un vous a vus : au matin, le repère a disparu, et des hommes de Pyke campent dans le ravin.</p>`,c:[["Aller négocier avec Pyke","negocier"],["Prévenir le Service des antiquités égyptien","service"]]},
+negocier:{t:`<p>Pyke vous reçoit sous sa tente, une tasse de thé à la main. « Associons-nous. Vous aurez votre nom dans les journaux, moi j'aurai les objets. Tout le monde y gagne. »</p>`,c:[["Accepter le marché","vendu"],["Refuser et prévenir les autorités","service"]]},
+vendu:{t:`<p>La tombe est ouverte en trois jours. Elle est magnifique. Mais la nuit suivante, les caisses partent en secret vers Alexandrie, puis vers Londres.</p><p>Ton nom apparaît bien dans un journal… dans un article sur un trafic d'antiquités. Delvaux ne te reparlera jamais.</p>`,end:"ko",name:"Le marché du diable"},
+service:{t:`<p>Vous descendez à Louxor prévenir l'inspecteur du Service des antiquités, un jeune Égyptien nommé Mahmoud. Il arrive le lendemain avec des gardes et fait évacuer le ravin. Pyke, furieux, n'a pas d'autorisation de fouille : il doit partir.</p><p>« La tombe sera fouillée dans les règles, dit Mahmoud. Et vous serez de l'équipe. »</p>`,c:[["Commencer la fouille","fouille"]]},
+fissure:{t:`<p>Tu glisses la main dans la fissure. Derrière, la roche sonne creux. En retirant quelques pierres, tu découvres un bloc taillé, scellé au plâtre, couvert de sceaux à l'image d'un chacal.</p><p>« Le sceau de la nécropole royale, souffle Delvaux. Personne ne l'a ouvert depuis trois mille ans. »</p>`,c:[["Briser le sceau tout de suite","briser"],["Photographier et dessiner le sceau avant d'y toucher","dessin"]]},
+briser:{t:`<p>Dans l'excitation, tu frappes le plâtre. Le sceau éclate en morceaux. Derrière, un couloir descend dans le noir.</p><p>Delvaux est pâle. « Ce sceau était la seule preuve que la tombe était intacte… Les journaux diront que nous l'avons pillée. »</p>`,c:[["Descendre quand même","couloir"],["Tout reboucher et prévenir les autorités","service"]]},
+dessin:{t:`<p>Tu prends des photos à la lumière rasante, puis tu dessines chaque sceau dans ton carnet. Delvaux hoche la tête. « Tu feras un bon archéologue. Un objet sans son contexte ne raconte plus rien. »</p><p>Le soir tombe. Il faut décider de la suite.</p>`,c:[["Ouvrir le passage cette nuit, avant Pyke","nuit"],["Prévenir le Service des antiquités","service"]]},
+nuit:{t:`<p>À la lueur des lampes, vous dégagez l'entrée. Un couloir descend en pente douce. Sur les murs, des hiéroglyphes encore vifs : du bleu, du jaune, du rouge.</p><p>Soudain, des voix dehors. Pyke et deux hommes armés de pioches arrivent.</p>`,c:[["Se cacher dans le couloir","cache"],["Sortir l'affronter","affronter"]]},
+cache:{t:`<p>Vous éteignez les lampes. Pyke entre, une torche à la main, et avance sans vous voir. Il marche droit sur une dalle qui bascule : il tombe dans un puits peu profond, creusé par les Égyptiens pour piéger les voleurs. Il hurle, une jambe coincée.</p>`,c:[["Le laisser là et s'enfuir avec un objet","fuite"],["L'aider à sortir","aider"]]},
+fuite:{t:`<p>Tu attrapes une petite statuette en passant et vous filez dans la nuit. Mais à Louxor, la police vous attend : les hommes de Pyke vous ont dénoncés. Avec la statuette dans ton sac, impossible de prouver ta bonne foi.</p>`,end:"ko",name:"Voleur malgré toi"},
+aider:{t:`<p>Vous hissez Pyke hors du puits. Ses hommes, effrayés par le piège, se sont enfuis. Humilié, la jambe cassée, il ne peut plus rien faire.</p><p>Au matin, vous le ramenez à Louxor et prévenez le Service des antiquités. L'inspecteur Mahmoud arrive avec des gardes.</p>`,c:[["Commencer la fouille officielle","fouille"]]},
+affronter:{t:`<p>Tu sors et te plantes devant Pyke. « Cette tombe appartient à l'Égypte. Vous n'avez aucune autorisation. »</p><p>Pyke éclate de rire… jusqu'à ce qu'une lanterne apparaisse derrière lui : Hassan, le vieux guide, est venu avec des hommes du village.</p>`,c:[["Remercier Hassan et prévenir les autorités","service"]]},
+couloir:{t:`<p>Vous descendez. Le couloir s'arrête devant un mur peint. Delvaux le tapote : « C'est creux, mais si on casse, on détruit les peintures. »</p><p>À ce moment, des pierres roulent à l'entrée. Le passage s'effondre à moitié derrière vous.</p>`,c:[["Casser le mur peint pour trouver une sortie","mur"],["Attendre et appeler à l'aide","appel"]]},
+mur:{t:`<p>Tu donnes de grands coups. Derrière : la chambre funéraire, intacte. Mais une fresque de trois mille ans est en miettes à tes pieds.</p><p>Vous ressortez par un ancien puits d'aération. La découverte fera parler d'elle, mais tous les livres mentionneront « la fresque détruite par l'équipe Delvaux ».</p>`,end:"ko",name:"La fresque brisée"},
+appel:{t:`<p>Vous criez pendant des heures. Au petit matin, Hassan, inquiet de ne pas vous voir revenir, a suivi vos traces. Avec les villageois, il dégage l'entrée.</p><p>Delvaux, couvert de poussière, décide de tout reprendre proprement, avec les autorités.</p>`,c:[["Prévenir le Service des antiquités","service"]]},
+fouille:{t:`<p>Les semaines suivantes, tu vis au rythme du chantier. On dégage un couloir, puis une antichambre remplie de jarres, de coffres et de rouleaux de papyrus. Chaque objet est numéroté, dessiné, photographié.</p><p>Au fond, une porte scellée. Derrière : la chambre funéraire de Khâemouaset.</p>`,c:[["Entrer dans la chambre funéraire","chambre"]]},
+chambre:{t:`<p>Le sarcophage repose au centre, entouré d'une palette de scribe en ivoire, de calames et d'encriers encore tachés d'encre. Sur les murs, le scribe s'est fait représenter en train d'écrire pour le pharaon.</p><p>Un papyrus est posé sur le couvercle. Delvaux le déroule et sourit en le traduisant.</p>`,c:[["Écouter ce qu'il dit","fin"]]},
+fin:{t:`<p>« À toi qui me trouves : si tu as respecté ma demeure, que ton nom soit écrit à côté du mien. »</p><p>La tombe de Khâemouaset rejoint le musée du Caire. Dans le rapport de fouille, ton nom apparaît juste sous celui du professeur Delvaux, de l'inspecteur Mahmoud et de Hassan, le guide.</p><p>Des années plus tard, à Valenciennes, tu racontes encore cette nuit-là à qui veut l'entendre.</p>`,end:"ok",name:"Le nom à côté du scribe"}
+};
+const STORY_ENDS=Object.entries(STORY).filter(([k,v])=>v.end).map(([k,v])=>k);
+
+/* ===== Culture G ===== */
+(()=>{
+const box=$('#cgb'),THEMES=["Tout",...new Set(CG.map(q=>q[0]))];
+let th=S.get('cgth',"Tout"),mode=S.get('cgmode','10'),run=null;
+function newRun(){const pool=shuf(CG.filter(q=>th==="Tout"||q[0]===th).slice());run={pool,i:0,ok:0,n:mode==='10'?Math.min(10,pool.length):pool.length,over:false,ans:null};draw()}
+function draw(){
+ $$('#cgmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
+ $('#cgth').innerHTML=THEMES.map(t=>`<button data-t="${esc(t)}" aria-pressed="${t===th}">${esc(t)}</button>`).join('');
+ const best=S.get('cgbest',{});$('#cgbs').textContent=best[th+'|'+mode]||'–';
+ if(!run){newRun();return}
+ if(run.over){const r=mode==='10'?`${run.ok} sur ${run.n}`:`${run.ok} bonne${run.ok>1?'s':''} réponse${run.ok>1?'s':''} d'affilée`;
+  box.innerHTML=`<div class="card lxp" style="margin-top:12px"><h3>${mode==='10'?'Série terminée':'Perdu'}</h3><p>${r}. ${mode==='10'?(run.ok>=8?'Très fort.':run.ok>=5?'Pas mal du tout.':'La prochaine sera meilleure.'):''}</p><div class="bar"><button class="pri" id="cgagain">Rejouer</button></div></div>`;return}
+ const q=run.pool[run.i];if(!run.o)run.o=shuf([q[2],q[3],q[4],q[5]]);
+ box.innerHTML=`<p class="mut" style="margin-top:12px">${esc(q[0])} · question ${run.i+1}${mode==='10'?' sur '+run.n:''} · ${run.ok} bonne${run.ok>1?'s':''}</p><div class="qz"><div class="card"><p class="q">${esc(q[1])}</p><div class="ch">${run.o.map((t,k)=>`<button data-k="${k}">${esc(t)}</button>`).join('')}</div><p class="ex" hidden></p></div></div>`}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.id==='cgagain'){newRun();return}
+ if(b.id==='cgnext'){run.i++;run.o=null;if(run.i>=run.n)end();draw();return}
+ if(b.dataset.k===undefined)return;const ex=box.querySelector('.ex');if(!ex.hidden)return;
+ const q=run.pool[run.i],t=run.o[+b.dataset.k],ok=t===q[2];if(ok)run.ok++;
+ box.querySelectorAll('[data-k]').forEach(x=>{if(run.o[+x.dataset.k]===q[2])x.classList.add('ok');else if(x===b)x.classList.add('ko')});
+ ex.hidden=false;ex.textContent=(ok?'Exact. ':'Raté. ')+q[6];
+ const n=document.createElement('button');n.className='pri';n.id='cgnext';n.textContent=(mode==='mort'&&!ok)||run.i+1>=run.n?'Voir le résultat':'Suivante';ex.after(n);
+ if(mode==='mort'&&!ok)run.n=run.i+1});
+function end(){run.over=true;const k=th+'|'+mode,best=S.get('cgbest',{});if(!best[k]||run.ok>best[k]){best[k]=run.ok;S.set('cgbest',best)}}
+$('#cgth').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;th=b.dataset.t;S.set('cgth',th);newRun()});
+$('#cgmode').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.v;S.set('cgmode',mode);newRun()});
+INIT.culture=()=>draw();
+})();
+
+/* ===== Récit ===== */
+(()=>{
+const box=$('#rcb');let st=S.get('rc',{n:'start',path:[]}),ends=S.get('rcends',{});
+function draw(){const N=STORY[st.n];const nb=Object.keys(ends).length;
+ $('#rcen').textContent=`${nb} fin${nb>1?'s':''} découverte${nb>1?'s':''} sur ${STORY_ENDS.length}`;
+ let h=`<div class="rc">${N.t}</div>`;
+ if(N.end){h+=`<div class="card lxp rcend ${N.end}"><h3>${N.end==='ok'?'Fin heureuse':'Fin'} : ${esc(N.name)}</h3><p>${N.end==='ok'?'Tu as trouvé la meilleure fin.':'Ce n\'est pas la meilleure fin. Retente ta chance en faisant d\'autres choix.'}</p><div class="bar"><button class="pri" data-r="start">Recommencer</button>${st.path.length?`<button data-back="1">Revenir au dernier choix</button>`:''}</div></div>`}
+ else h+=`<div class="rcc">${N.c.map(([l,to])=>`<button data-go="${to}">${esc(l)}</button>`).join('')}</div>${st.path.length?`<div class="bar" style="margin-top:14px"><button data-back="1">Revenir en arrière</button><button data-r="start">Recommencer</button></div>`:''}`;
+ box.innerHTML=h;
+ $('#rcfin').innerHTML=STORY_ENDS.map(k=>`<span class="${ends[k]?'got '+STORY[k].end:''}">${ends[k]?esc(STORY[k].name):'???'}</span>`).join('')}
+function go(n){st.path.push(st.n);st.n=n;if(STORY[n].end){ends[n]=1;S.set('rcends',ends)}S.set('rc',st);draw();$('#g-recit').scrollIntoView({block:'start'})}
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go)go(b.dataset.go);
+ else if(b.dataset.r){st={n:'start',path:[]};S.set('rc',st);draw();$('#g-recit').scrollIntoView({block:'start'})}
+ else if(b.dataset.back){st.n=st.path.pop()||'start';S.set('rc',st);draw()}});
+INIT.recit=()=>{if(!STORY[st.n])st={n:'start',path:[]};draw()};
+})();
+
+/* ===== Souvenirs ===== */
+(()=>{
+const P=[
+ ["Le voyage","Ton premier souvenir en arrivant à Sharm : une odeur, une image, une sensation ?"],
+ ["Le voyage","Comment s'est passé le vol aller, honnêtement ?"],
+ ["L'hôtel","Ta note pour l'hôtel, sur 10, et pourquoi."],
+ ["L'hôtel","Le meilleur moment au bord de la piscine ou de la plage."],
+ ["L'hôtel","Une personne du personnel dont tu te souviendras."],
+ ["Manger","Le meilleur plat de la semaine."],
+ ["Manger","Le plat que tu ne referas jamais."],
+ ["La mer","Le plus beau poisson ou la plus belle chose vue sous l'eau."],
+ ["La mer","Une frayeur, un fou rire ou une surprise dans l'eau."],
+ ["Sorties","L'excursion ou la sortie que tu conseillerais à un ami."],
+ ["Sorties","Ton expérience au souk ou en ville : as-tu négocié ?"],
+ ["Sorties","Un mot d'arabe ou d'anglais que tu as réussi à placer."],
+ ["Avec Cass","Le moment préféré à deux."],
+ ["Avec Cass","Une phrase ou une blague qui restera de ce voyage."],
+ ["Avec Cass","Ce que Cass a le plus aimé, d'après toi."],
+ ["Bilan","Trois mots pour résumer la semaine."],
+ ["Bilan","Ce que tu aurais aimé faire et que tu n'as pas fait."],
+ ["Bilan","Ce que tu ramènes : objet, photo, habitude…"],
+ ["Bilan","Tu y retournerais ? Ou la prochaine destination, ce serait quoi ?"],
+ ["Bilan","Un message pour toi-même, dans un an, en relisant ces lignes."]
+];
+const box=$('#svb');let d=S.get('sv',{});
+const cnt=()=>Object.values(d).filter(v=>v&&v.trim()).length;
+function draw(){$('#svn').textContent=cnt();let cur='',h='';
+ P.forEach(([c,q],i)=>{if(c!==cur){h+=`<h3 class="enh">${esc(c)}</h3>`;cur=c}
+  h+=`<label class="sv"><span>${esc(q)}</span><textarea data-i="${i}" rows="2" placeholder="Écris ici…">${esc(d[i]||'')}</textarea></label>`});
+ h+=`<h3 class="enh">Notes libres</h3><label class="sv"><span>Tout ce que tu veux garder d'autre.</span><textarea data-i="libre" rows="5" placeholder="Écris ici…">${esc(d.libre||'')}</textarea></label>`;
+ box.innerHTML=h;box.querySelectorAll('textarea').forEach(fit)}
+function fit(t){t.style.height='auto';t.style.height=Math.max(56,t.scrollHeight+2)+'px'}
+let tm;box.addEventListener('input',e=>{const t=e.target.closest('textarea');if(!t)return;d[t.dataset.i]=t.value;fit(t);clearTimeout(tm);tm=setTimeout(()=>{S.set('sv',d);$('#svn').textContent=cnt()},300)});
+function txt(){let o='Souvenirs d\'Égypte – décembre 2026\n';P.forEach(([c,q],i)=>{if(d[i]&&d[i].trim())o+=`\n${q}\n${d[i].trim()}\n`});if(d.libre&&d.libre.trim())o+=`\nNotes libres\n${d.libre.trim()}\n`;return o}
+$('#svcp').addEventListener('click',async()=>{const t=txt(),m=$('#svm');
+ try{if(navigator.share){await navigator.share({title:'Souvenirs d\'Égypte',text:t});m.textContent='Partagé.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);m.textContent='Copié. Colle-le dans tes notes ou dans un message.'}catch(e){
+  const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();m.textContent=ok?'Copié.':'Impossible de copier ici : fais un appui long dans chaque case.'}});
+INIT.souvenirs=()=>{d=S.get('sv',{});draw()};
+})();
+
+/* ===== Bataille navale ===== */
+(()=>{
+const N=10,FLEET=[5,4,3,3,2],NAMES={5:'porte-avions',4:'cuirassé',3:'croiseur',2:'torpilleur'};
+let st=S.get('bn',null);
+function place(){const g=Array(N*N).fill(-1),ships=[];
+ FLEET.forEach((L,si)=>{for(let t=0;t<500;t++){const h=Math.random()<.5,r=Math.random()*(h?N:N-L+1)|0,c=Math.random()*(h?N-L+1:N)|0;const cells=[];for(let k=0;k<L;k++)cells.push(h?r*N+c+k:(r+k)*N+c);
+  const free=cells.every(i=>{const R=i/N|0,C=i%N;for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){const rr=R+dr,cc=C+dc;if(rr>=0&&rr<N&&cc>=0&&cc<N&&g[rr*N+cc]!==-1)return false}return true});
+  if(free){cells.forEach(i=>g[i]=si);ships.push({L,cells});break}}});return{g,ships}}
+function fresh(){const a=place(),b=place();if(a.ships.length<5||b.ships.length<5)return fresh();st={me:a,ai:b,myShots:Array(N*N).fill(0),aiShots:Array(N*N).fill(0),targets:[],over:0,msg:'À toi de tirer : touche une case de la grille adverse.'};save();draw()}
+const save=()=>S.set('bn',st);
+const sunk=(side,shots,si)=>side.ships[si].cells.every(i=>shots[i]);
+const allSunk=(side,shots)=>side.ships.every((s,si)=>sunk(side,shots,si));
+function grid(side,shots,mine){let h='';for(let i=0;i<N*N;i++){const s=side.g[i],sh=shots[i];let c='';
+  if(sh&&s>=0)c=sunk(side,shots,s)?'sk':'hit';else if(sh)c='miss';else if((mine||st.over)&&s>=0)c='ship';
+  h+=`<button data-i="${i}" class="${c}" ${mine||sh||st.over?'tabindex="-1"':''} aria-label="${'ABCDEFGHIJ'[i%N]}${(i/N|0)+1}"></button>`}return h}
+function left(side,shots){return side.ships.filter((s,si)=>!sunk(side,shots,si)).length}
+function draw(){$('#bnai').innerHTML=grid(st.ai,st.myShots,false);$('#bnme').innerHTML=grid(st.me,st.aiShots,true);
+ $('#bnl1').textContent=left(st.ai,st.myShots);$('#bnl2').textContent=left(st.me,st.aiShots);$('#bnm').textContent=st.msg;
+ $('#bnw').textContent=S.get('bnw',0)}
+function aiShoot(){let i;const s=st.aiShots;
+ st.targets=st.targets.filter(t=>!s[t]);
+ if(st.targets.length)i=st.targets.shift();
+ else{const c=[];for(let k=0;k<N*N;k++)if(!s[k]&&((k/N|0)+k%N)%2===0)c.push(k);const pool=c.length?c:[...Array(N*N).keys()].filter(k=>!s[k]);i=pool[Math.random()*pool.length|0]}
+ s[i]=1;const si=st.me.g[i];
+ if(si>=0){if(sunk(st.me,s,si)){st.targets=[];return'L\'ordinateur a coulé ton '+NAMES[st.me.ships[si].L]+'.'}
+  const hits=st.me.ships[si].cells.filter(k=>s[k]);const R=i/N|0,C=i%N;let nb=[];
+  if(hits.length>1){const h=hits.every(k=>(k/N|0)===R);hits.forEach(k=>{const r=k/N|0,c=k%N;nb.push(...(h?[[r,c-1],[r,c+1]]:[[r-1,c],[r+1,c]]))})}else nb=[[R-1,C],[R+1,C],[R,C-1],[R,C+1]];
+  st.targets=[...nb.filter(([r,c])=>r>=0&&r<N&&c>=0&&c<N).map(([r,c])=>r*N+c).filter(k=>!s[k]),...st.targets];return'L\'ordinateur a touché un de tes navires.'}
+ return'L\'ordinateur a tiré dans l\'eau.'}
+$('#bnai').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||st.over)return;const i=+b.dataset.i;if(st.myShots[i])return;
+ st.myShots[i]=1;const si=st.ai.g[i];let m=si>=0?(sunk(st.ai,st.myShots,si)?'Coulé ! Tu as envoyé son '+NAMES[st.ai.ships[si].L]+' par le fond.':'Touché !'):'Dans l\'eau.';
+ if(allSunk(st.ai,st.myShots)){st.over=1;st.msg='Victoire ! Toute la flotte adverse est coulée.';S.set('bnw',S.get('bnw',0)+1);save();draw();return}
+ if(si<0){const ms=[];let hit;do{const r=aiShoot();ms.push(r);hit=!/dans l'eau/.test(r)}while(hit&&!allSunk(st.me,st.aiShots)&&ms.length<20);m+=' '+ms.join(' ');if(allSunk(st.me,st.aiShots)){st.over=2;m='Défaite : ta flotte est coulée. Ses navires sont maintenant visibles.'}}
+ else m+=' Rejoue.';
+ st.msg=m;save();draw()});
+$('#bnn').addEventListener('click',fresh);
+INIT.navale=()=>{if(!st)fresh();else draw()};
+})();
+
+/* ===== Yams ===== */
+(()=>{
+const CATS=[["1","As",d=>sumN(d,1)],["2","Deux",d=>sumN(d,2)],["3","Trois",d=>sumN(d,3)],["4","Quatre",d=>sumN(d,4)],["5","Cinq",d=>sumN(d,5)],["6","Six",d=>sumN(d,6)],
+ ["br","Brelan",d=>maxC(d)>=3?tot(d):0],["ca","Carré",d=>maxC(d)>=4?tot(d):0],["fu","Full",d=>{const c=cnts(d).filter(Boolean).sort();return c.length===2&&c[0]===2||c[0]===5?25:0}],
+ ["ps","Petite suite",d=>[[1,2,3,4],[2,3,4,5],[3,4,5,6]].some(s=>s.every(v=>d.includes(v)))?30:0],["gs","Grande suite",d=>{const s=[...d].sort().join('');return s==='12345'||s==='23456'?40:0}],
+ ["ya","Yams",d=>maxC(d)===5?50:0],["ch","Chance",d=>tot(d)]];
+const HELP={br:'3 dés identiques : somme des dés',ca:'4 dés identiques : somme des dés',fu:'3 + 2 identiques : 25',ps:'4 qui se suivent : 30',gs:'5 qui se suivent : 40',ya:'5 identiques : 50',ch:'n\'importe quoi : somme des dés'};
+const sumN=(d,n)=>d.filter(v=>v===n).length*n,tot=d=>d.reduce((a,b)=>a+b,0),cnts=d=>{const c=Array(7).fill(0);d.forEach(v=>c[v]++);return c},maxC=d=>Math.max(...cnts(d));
+let st=S.get('ym',null);
+function fresh(){st={d:[1,2,3,4,5],h:[0,0,0,0,0],roll:0,sc:{},over:false};save();draw()}
+const save=()=>S.set('ym',st);
+const up=()=>['1','2','3','4','5','6'].reduce((a,k)=>a+(st.sc[k]||0),0);
+const bonus=()=>up()>=63?35:0;
+const total=()=>Object.values(st.sc).reduce((a,b)=>a+b,0)+bonus();
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=v=>`<span class="pips">${[...Array(9).keys()].map(k=>`<i class="${PIPS[v].includes(k)?'on':''}"></i>`).join('')}</span>`;
+function draw(){
+ $('#ymd').innerHTML=st.d.map((v,i)=>`<button data-i="${i}" class="die ${st.h[i]?'held':''} ${st.roll?'':'blank'}" aria-label="Dé ${i+1} : ${st.roll?v:'pas encore lancé'}${st.h[i]?', gardé':''}" ${st.roll&&!st.over?'':'disabled'}>${st.roll?die(v):''}</button>`).join('');
+ $('#ymr').textContent=st.over?'Nouvelle partie':st.roll===0?'Lancer les dés':st.roll<3?`Relancer (${3-st.roll} restant${3-st.roll>1?'s':''})`:'Choisis une case';
+ $('#ymr').disabled=!st.over&&st.roll>=3;
+ const rows=CATS.map(([k,l,f])=>{const done=k in st.sc,pv=!done&&st.roll&&!st.over?f(st.d):null;
+  return `<button class="yr ${done?'done':''} ${pv!==null?(pv?'pv':'pv0'):''}" data-k="${k}" ${done||!st.roll||st.over?'disabled':''}><span>${l}${HELP[k]?`<small>${HELP[k]}</small>`:''}</span><b>${done?st.sc[k]:pv!==null?pv:''}</b></button>`});
+ $('#yms').innerHTML=rows.slice(0,6).join('')+`<div class="yr sub"><span>Bonus (63 points en haut)<small>${up()} sur 63</small></span><b>${bonus()||'–'}</b></div>`+rows.slice(6).join('')+`<div class="yr sub tot"><span>Total</span><b>${total()}</b></div>`;
+ $('#ymt').textContent=total();$('#ymb').textContent=S.get('ymbest',0)||'–';
+ $('#ymm').textContent=st.over?`Partie terminée : ${total()} points.${total()>=S.get('ymbest',0)?' Nouveau record !':''}`:st.roll?'Touche les dés à garder, puis relance, ou choisis une case.':'Tu as trois lancers par tour, et treize tours.'}
+$('#ymr').addEventListener('click',()=>{if(st.over){fresh();return}if(st.roll>=3)return;st.d=st.d.map((v,i)=>st.h[i]?v:1+(Math.random()*6|0));st.roll++;save();draw();
+ $$('#ymd .die:not(.held)').forEach(b=>{b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin')})});
+$('#ymd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!st.roll||st.over)return;const i=+b.dataset.i;st.h[i]=st.h[i]?0:1;save();draw()});
+$('#yms').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;const k=b.dataset.k,f=CATS.find(c=>c[0]===k)[2];
+ st.sc[k]=f(st.d);st.roll=0;st.h=[0,0,0,0,0];if(Object.keys(st.sc).length===13){st.over=true;if(total()>S.get('ymbest',0))S.set('ymbest',total())}save();draw()});
+INIT.yams=()=>{if(!st)fresh();else draw()};
 })();
 
 document.addEventListener('keydown',e=>{if(curG&&KEYS[curG]&&!e.target.closest('input,select'))KEYS[curG](e)});
